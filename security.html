@@ -74,7 +74,7 @@
         </div>
         <div class="item">
           <h3>7. Building and signing transactions</h3>
-          <p>Built by the app for Bitcoin, Dogecoin, Ethereum-compatible networks, Solana, Tron, XRP, Stellar, NEAR, Cardano, Stacks, Tezos and Bittensor, without heavy SDKs; Zcash goes through its developers' official library (librustzcash), Monero through monero-oxide. Deterministic nonces (RFC 6979) for ECDSA signatures, which prevents key extraction through nonce reuse, and "low-S" normalized signatures, checked against official vectors. Tokenized stocks (Token-2022) are refused at send time if the issuer has paused transfers or added a transfer rule the app doesn't handle.</p>
+          <p>Built by the app for Bitcoin, Dogecoin, Ethereum-compatible networks, Solana, Tron, XRP, Stellar, NEAR, Cardano, Stacks, Tezos and Bittensor, without heavy SDKs; Zcash goes through its developers' official library (librustzcash), Monero through monero-oxide. Deterministic nonces (RFC 6979) for ECDSA signatures, which prevents key extraction through nonce reuse, and "low-S" normalized signatures, checked against official vectors. Tokenized stocks (Token-2022) are refused at send time if the issuer has paused transfers or added a transfer rule the app doesn't handle. On Ethereum-compatible networks, sending the network's own coin (ETH, BNB…) to an address that runs code, a contract or an account delegated under EIP-7702, gets an estimated gas limit instead of a plain transfer's 21,000; a send that code would refuse is stopped before the confirmation.</p>
         </div>
         <div class="item">
           <h3>8. Swaps checked before signing</h3>
@@ -94,7 +94,7 @@
         </div>
         <div class="item">
           <h3>11. Checked addresses</h3>
-          <p>An Ethereum address whose EIP-55 checksum doesn't match is rejected. An address one character away from a contact or an already-paid address triggers a warning (address poisoning), and an address from another network is flagged before sending, with the network to pick.</p>
+          <p>An Ethereum address whose EIP-55 checksum doesn't match is rejected. An address one character away from a contact or an already-paid address triggers a warning (address poisoning), and an address from another network is flagged before sending, with the network to pick. A Zcash address whose Bech32 padding isn't canonical is refused, even though the Zcash library still accepts it.</p>
         </div>
         <div class="item">
           <h3>12. External link allowlist</h3>
@@ -104,16 +104,20 @@
           <h3>13. Automatic lock</h3>
           <p>After 10 minutes of inactivity, back to the unlock screen, and derived keys are forgotten on the Rust side.</p>
         </div>
+        <div class="item">
+          <h3>14. Bounded network answers</h3>
+          <p>Every HTTP answer from a node, an indexer or a swap service is read up to 32 MiB (4 MiB for Tezos), within 30 seconds once it has started. A hostile server can therefore neither fill the memory nor keep a send waiting forever by answering one byte at a time. A lint rule refuses any new read without a limit in the code. The libraries that handle their own connections (gRPC for Zcash, Monero, the WalletConnect WebSocket) apply their own limits, which the app doesn't lift.</p>
+        </div>
       </div>
 
       <div class="group">
         <div class="group-title">D — Trust boundary</div>
         <div class="item">
-          <h3>14. The interface is never trusted</h3>
+          <h3>15. The interface is never trusted</h3>
           <p>A strict CSP keeps the interface from contacting any server directly. It never receives a secret, only public addresses, balances and transaction IDs. Its permissions are cut to the bare minimum: no direct access to the file system or the network.</p>
         </div>
         <div class="item">
-          <h3>15. Native confirmation before every send</h3>
+          <h3>16. Native confirmation before every send</h3>
           <p>Network, recipient, amount, fee and profile are shown in a Windows dialog, never an HTML window: a compromised interface can neither fake it nor make it disappear. It's followed by a 5-second delay to cancel, enforced on the Rust side, before any signature. Other sensitive actions (deleting the wallet or a profile) go through a separate confirmation window, handled on the Rust side.</p>
         </div>
       </div>
@@ -121,7 +125,7 @@
       <div class="group">
         <div class="group-title warn">E — What these protections don't cover</div>
         <div class="item">
-          <h3>16. Active malware on the device during use</h3>
+          <h3>17. Active malware on the device during use</h3>
           <p>A keylogger capturing the password, or a read of the process memory at the exact moment of a signature, bypasses these protections without breaking anything. The TPM doesn't change that for the signature itself: it only knows the NIST curves (P-256, P-384), while Bitcoin and Ethereum use secp256k1 and Solana ed25519. <strong>This isn't a weakness specific to this project</strong>: no purely software wallet can fully protect against it. That's the point of hardware wallets (Ledger, Trezor, supported by the app), where the key never leaves a separate device with its own screen. The answer planned in the app is <a href="frost-en.html" style="color: var(--accent)">FROST</a>: a signature shared between the computer and the phone, without the whole key ever existing.</p>
         </div>
       </div>
