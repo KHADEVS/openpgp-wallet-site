@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <script>try { if (localStorage.getItem("openpgp-site-theme") === "light") document.documentElement.dataset.theme = "light"; } catch (e) {}</script>
-<title>OpenPGP Wallet — vos cryptos et vos actions, sans phrase de récupération</title>
+<title>OpenPGP Wallet — vos cryptos et vos actions tokenisées, sans phrase de récupération</title>
 <meta name="description" content="Portefeuille crypto non-custodial pour Windows : 19 réseaux, actions tokenisées, échanges et staking, sans phrase de 12 mots à noter. Une sauvegarde en trois morceaux, dont deux suffisent. Projet en développement.">
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
@@ -30,7 +30,6 @@
     <a href="#sec-swap">Échanges</a>
     <a href="#sec-security">Sécurité</a>
     <a href="#sec-privacy">Vie privée</a>
-    <a href="#sec-frost" class="nav-frost">FROST</a>
     <a href="#sec-status">Projet</a>
     <a href="#sec-faq">FAQ</a>
   </nav>
@@ -42,7 +41,6 @@
     </button>
     <a class="lang-switch" href="en.html" hreflang="en" lang="en" aria-label="English version">EN</a>
     <a class="guide-link" href="guide.html">Mode d'emploi</a>
-    <a class="frost-link" href="frost.html">FROST</a>
   </div>
 </header>
 
@@ -54,7 +52,6 @@
   <a class="dot" href="#sec-swap" title="Échanges" aria-label="Échanges"></a>
   <a class="dot" href="#sec-security" title="Sécurité" aria-label="Sécurité"></a>
   <a class="dot" href="#sec-privacy" title="Vie privée" aria-label="Vie privée"></a>
-  <a class="dot" href="#sec-frost" title="FROST, la signature partagée" aria-label="FROST, la signature partagée"></a>
   <a class="dot" href="#sec-how" title="En pratique" aria-label="En pratique"></a>
   <a class="dot" href="#sec-status" title="Où en est le projet" aria-label="Où en est le projet"></a>
   <a class="dot" href="#sec-faq" title="Questions fréquentes" aria-label="Questions fréquentes"></a>
@@ -71,7 +68,7 @@
         <h1>Plus jamais <span class="strike">12 mots</span> à recopier sur un bout de papier.</h1>
         <div class="pgp">
           <div class="pgp-armor" aria-hidden="true">-----BEGIN PGP MESSAGE-----</div>
-          <p id="hero-decrypt-text" class="pgp-text">Vos cryptos et vos actions tokenisées dans une seule app. Un mot de passe pour l'ouvrir, une sauvegarde en trois morceaux pour ne jamais rien perdre, et personne d'autre que vous ne détient vos fonds.</p>
+          <p id="hero-decrypt-text" class="pgp-text">Vos cryptos et vos actions tokenisées dans une seule app. Un mot de passe pour l'ouvrir, une sauvegarde en trois morceaux dont deux suffisent, et personne d'autre que vous ne détient vos fonds.</p>
           <div class="pgp-armor" aria-hidden="true">-----END PGP MESSAGE-----</div>
         </div>
         <div class="cta">
@@ -97,9 +94,9 @@
             <circle cx="100" cy="128" r="3" fill="#7c93ff" opacity="0.8"/>
           </svg>
         </div>
-        <div class="lock-status" id="lock-status" role="status" data-locked="Coffre verrouillé · chiffré OpenPGP" data-open="Déverrouillé par votre mot de passe">
+        <div class="lock-status" id="lock-status" role="status" data-locked="Coffre verrouillé · chiffré sur votre PC" data-open="Déverrouillé par votre mot de passe">
           <span class="led" aria-hidden="true"></span>
-          <span id="lock-status-text">Coffre verrouillé · chiffré OpenPGP</span>
+          <span id="lock-status-text">Coffre verrouillé · chiffré sur votre PC</span>
         </div>
       </div>
     </div>
@@ -112,10 +109,10 @@
   <!-- ===== Chiffres clés ===== -->
   <section class="strip" id="strip" aria-label="En bref">
     <div class="strip-inner">
-      <div class="stat"><div class="stat-k">0</div><div class="stat-l">mot à noter, à voir ou à retaper</div></div>
-      <div class="stat"><div class="stat-k">2 sur 3</div><div class="stat-l">morceaux de sauvegarde suffisent pour tout récupérer</div></div>
-      <div class="stat"><div class="stat-k">19</div><div class="stat-l">réseaux : Bitcoin, Ethereum, Solana…</div></div>
-      <div class="stat"><div class="stat-k">19</div><div class="stat-l">actions tokenisées : Apple, NVIDIA, Tesla…</div></div>
+      <div class="stat"><div class="stat-k">0</div><div class="stat-l">mot de récupération à noter, à voir ou à retaper</div></div>
+      <div class="stat"><div class="stat-k">2 sur 3</div><div class="stat-l">morceaux de sauvegarde suffisent pour récupérer vos fonds</div></div>
+      <div class="stat"><div class="stat-k">19</div><div class="stat-l">réseaux : Bitcoin, Ethereum, Solana…</div></div>
+      <div class="stat"><div class="stat-k">19</div><div class="stat-l">actions et fonds tokenisés : Apple, NVIDIA, Tesla…</div></div>
     </div>
   </section>
 
@@ -131,22 +128,22 @@
         <div class="problem reveal" style="--d: 0.05s">
           <span class="problem-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/><path d="M10 11v5M14 11v5"/></svg></span>
           <h3>Vous la perdez</h3>
-          <p>Un déménagement, un incendie, un papier jeté par erreur : vos fonds sont perdus pour toujours. Personne ne peut les récupérer pour vous.</p>
+          <p>Un déménagement, un incendie, un papier jeté par erreur : si votre téléphone ou votre ordinateur tombe ensuite en panne, vos fonds sont perdus pour toujours. Personne ne peut les récupérer pour vous.</p>
         </div>
         <div class="problem reveal" style="--d: 0.15s">
           <span class="problem-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></span>
           <h3>Quelqu'un la trouve</h3>
-          <p>Une photo dans votre téléphone, un carnet dans un tiroir : quiconque la lit peut vider votre portefeuille en quelques minutes.</p>
+          <p>Une photo dans votre téléphone, un carnet dans un tiroir : quiconque la lit peut vider votre portefeuille en quelques minutes.</p>
         </div>
         <div class="problem reveal" style="--d: 0.25s">
           <span class="problem-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"/></svg></span>
           <h3>Vous la retapez</h3>
-          <p>Sur un faux site ou un ordinateur infecté, la saisir suffit à la donner aux voleurs. C'est l'arnaque la plus courante.</p>
+          <p>Sur un faux site ou un ordinateur infecté, la saisir suffit à la donner aux voleurs. C'est une arnaque très courante.</p>
         </div>
       </div>
       <div class="answer reveal" style="--d: 0.35s">
         <span class="answer-icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.2 8.3-8 9-4.8-.7-8-4.5-8-9V6z"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/></svg></span>
-        <p>Avec OpenPGP Wallet, cette phrase n'existe pas. <span>Vous ne la voyez jamais, vous ne la notez jamais, vous ne la tapez jamais : il n'y a rien à perdre, rien à voler.</span></p>
+        <p>Avec OpenPGP Wallet, cette phrase n'existe pas. <span>Vous ne la voyez jamais, vous ne la notez jamais, vous ne la tapez jamais : personne ne peut vous la voler.</span></p>
       </div>
     </div>
   </section>
@@ -157,10 +154,10 @@
       <div class="feature-copy">
         <span class="eyebrow"><span class="num">02</span> La sauvegarde</span>
         <h2>Trois morceaux. Deux suffisent. Un seul ne sert à rien.</h2>
-        <p class="lead">À la création, l'app découpe la clé de votre portefeuille en trois morceaux, comme une carte au trésor déchirée en trois. Deux morceaux suffisent pour tout reconstruire ; un morceau seul ne révèle rien, même à un expert.</p>
+        <p class="lead">À la création, l'app découpe la clé de votre portefeuille en trois morceaux, comme une carte au trésor déchirée en trois. Deux morceaux suffisent pour la reconstruire ; un morceau seul ne révèle rien, même à un expert.</p>
         <ul class="ticks">
-          <li><strong>Rangez-les sur des clés USB</strong> : une chez vous, une chez un proche, une au bureau. Perdez-en une, rien de grave.</li>
-          <li>Chaque morceau est scellé au format <strong>OpenPGP</strong>, le standard qui chiffre des e-mails depuis plus de 30 ans : la moindre altération est détectée.</li>
+          <li><strong>Rangez-les sur des clés USB</strong> : une chez vous, une chez un proche, une au bureau. Perdez-en une, rien de grave.</li>
+          <li>Chaque morceau est scellé au format <strong>OpenPGP</strong>, un standard de chiffrement des e-mails issu de PGP (1991) : la moindre altération est détectée.</li>
           <li>Plusieurs portefeuilles peuvent partager les mêmes clés USB, chacun rangé sous son nom.</li>
           <li>L'app vérifie vos clés de sauvegarde quand vous le voulez, et vous le rappelle chaque année.</li>
         </ul>
@@ -201,27 +198,27 @@
       <div class="section-head">
         <span class="eyebrow"><span class="num">03</span> Au quotidien</span>
         <h2>Tout ce qu'il vous faut, au même endroit.</h2>
-        <p class="lead">Une seule app et une seule sauvegarde pour l'ensemble de vos avoirs numériques, sans compte à ouvrir nulle part.</p>
+        <p class="lead">Une seule app et une seule sauvegarde pour vos cryptos et vos actions tokenisées, sans compte à ouvrir nulle part.</p>
       </div>
       <div class="cards">
         <div class="card wide reveal" style="--d: 0.05s">
           <span class="card-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></span>
           <h3>19 réseaux, une seule sauvegarde</h3>
-          <p>Bitcoin, Ethereum, Solana, BNB Chain, Arbitrum, Base, Polygon, Avalanche, Zcash, Monero, Dogecoin, Tron, XRP, Stellar, NEAR, Cardano, Stacks, Bittensor et Tezos, avec leurs jetons (USDC, USDT, LINK…). Vous pouvez même ajouter vous-même un réseau compatible Ethereum.</p>
+          <p>Bitcoin, Ethereum, Solana, BNB Chain, Arbitrum, Base, Polygon, Avalanche, Zcash, Monero, Dogecoin, Tron, XRP, Stellar, NEAR, Cardano, Stacks, Bittensor et Tezos, plus une sélection de jetons (USDC, USDT, LINK…) sur Ethereum, Arbitrum, Base, BNB Chain, Solana et Tron. Vous pouvez aussi ajouter vous-même un réseau compatible Ethereum.</p>
           <div class="logos" aria-hidden="true">
             <img src="assets/btc.webp" alt=""><img src="assets/eth.svg" alt=""><img src="assets/sol-mark.png" alt=""><img src="assets/bnb.png" alt=""><img src="assets/arb.jpg" alt=""><span class="logo-base"><svg viewBox="0 0 111 111"><path fill="#0052FF" d="M54.921 110.034C85.359 110.034 110.034 85.402 110.034 55.017C110.034 24.6319 85.359 0 54.921 0C26.0432 0 2.35281 22.1714 0 50.3923H72.8467V59.6416H3.9565e-07C2.35281 87.8625 26.0432 110.034 54.921 110.034Z"/></svg></span><img src="assets/pol.png" alt=""><img src="assets/avax.png" alt=""><img src="assets/zec.png" alt=""><img src="assets/xmr.png" alt=""><img src="assets/doge.png" alt=""><img src="assets/trx.png" alt=""><img src="assets/xrp.svg" alt=""><img src="assets/xlm.jpg" alt=""><img src="assets/near.jpg" alt=""><img src="assets/ada.png" alt=""><img src="assets/stx.png" alt=""><img src="assets/tao.jpg" alt=""><img src="assets/xtz.png" alt="">
           </div>
         </div>
         <div class="card reveal" style="--d: 0.12s">
           <span class="card-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4L3 8l4 4"/><path d="M3 8h13a4 4 0 0 1 4 4"/><path d="M17 20l4-4-4-4"/><path d="M21 16H8a4 4 0 0 1-4-4"/></svg></span>
-          <h3>Échanger sans plateforme</h3>
-          <p>Passez du Bitcoin à l'Ethereum, ou de SOL à USDC, sans ouvrir de compte ni confier vos fonds à qui que ce soit.</p>
+          <h3>Échanger sans compte</h3>
+          <p>Passez du Bitcoin à l'Ethereum, ou de SOL à USDC, sans ouvrir de compte sur une plateforme.</p>
           <a class="more" href="#sec-swap">Voir comment →</a>
         </div>
         <div class="card reveal" style="--d: 0.19s">
           <span class="card-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V11"/><path d="M12 11c0-4 3-7 8-7 0 5-3 8-8 7z"/><path d="M12 14c0-3-2.5-5.5-7-5.5 0 4 2.5 6.5 7 5.5z"/></svg></span>
           <h3>Faire fructifier</h3>
-          <p>Placez vos SOL, ETH ou ADA (staking) pour toucher un rendement annuel affiché à l'avance. Ils restent à votre nom, pas sur une plateforme.</p>
+          <p>Placez vos SOL, ETH ou ADA (staking) pour toucher un rendement annuel estimé, affiché à l'avance. La clé de votre portefeuille reste chez vous. Selon la formule, vos cryptos sont déléguées depuis votre portefeuille (SOL, ADA) ou échangées contre un jeton de Lido (ETH) ou de Jito (SOL).</p>
         </div>
         <div class="card reveal" style="--d: 0.26s">
           <span class="card-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-5 3 3 5-7"/></svg></span>
@@ -231,13 +228,13 @@
         <div class="card reveal" style="--d: 0.33s">
           <span class="card-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3l18 18"/><path d="M10.6 5.1A10.9 10.9 0 0 1 12 5c6.5 0 10 7 10 7a17.6 17.6 0 0 1-3.2 4.2M6.6 6.6C3.9 8.4 2 12 2 12s3.5 7 10 7a10 10 0 0 0 5.4-1.6"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg></span>
           <h3>Vie privée</h3>
-          <p>Zcash protégé et Monero pour des paiements dont montants et destinataires restent invisibles, et des messages chiffrés que seuls vos destinataires peuvent lire.</p>
+          <p>Monero, et Zcash entre adresses protégées, pour des paiements dont montants et destinataires restent invisibles, et des messages chiffrés que seuls vos destinataires peuvent lire.</p>
           <a class="more" href="#sec-privacy">Tout voir →</a>
         </div>
         <div class="card reveal" style="--d: 0.4s">
           <span class="card-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="15" height="10" rx="2"/><path d="M18 10h3v4h-3M7 12h5"/></svg></span>
           <h3>Votre Ledger ou Trezor</h3>
-          <p>Branchez votre portefeuille matériel : il signe, l'app affiche. Le bon réflexe pour les gros montants.</p>
+          <p>Branchez votre portefeuille matériel (Ledger, ou Trezor modèle T, Safe 3 ou Safe 5) : il signe, l'app affiche. Pour Bitcoin, Solana, Ethereum et les réseaux compatibles (la monnaie principale, pas les jetons). Testé avec les émulateurs officiels, pas encore avec de vrais appareils.</p>
         </div>
         <div class="card reveal" style="--d: 0.47s">
           <span class="card-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg></span>
@@ -256,40 +253,40 @@
         <h2>Apple, NVIDIA, Tesla… à côté de vos cryptos.</h2>
         <p class="lead">Des jetons qui suivent le cours de vraies actions et de fonds, sur la blockchain Solana. Achetables à toute heure, même le week-end, en quelques secondes, depuis l'app.</p>
         <ul class="ticks">
-          <li><strong>19 actions et fonds</strong> : Apple, NVIDIA, Microsoft, Alphabet, Amazon, Meta, Tesla, S&amp;P 500, Nasdaq 100…</li>
+          <li><strong>19 actions et fonds</strong> : Apple, NVIDIA, Microsoft, Alphabet, Amazon, Meta, Tesla, S&amp;P 500, Nasdaq 100…</li>
           <li>Un onglet à part, pour ne pas les mélanger à vos cryptos, classé par capitalisation.</li>
           <li>Cours en direct, variation du jour et courbe sur un an.</li>
-          <li><strong>Achat sans frais de l'app</strong> ; vente et envoi en quelques clics.</li>
+          <li><strong>Achat sans frais de l'app</strong> ; 0,80 % à la vente. La vente et l'envoi se font aussi depuis l'app.</li>
         </ul>
-        <p class="note"><strong>À savoir :</strong> émises par Backed Assets (xStocks), sans droit de vote. Interdites aux personnes des États-Unis, non proposées au Royaume-Uni, au Canada ni en Australie. Le prix peut s'écarter de celui de la Bourse quand elle est fermée.</p>
+        <p class="note"><strong>À savoir :</strong> émises par Backed Assets (xStocks), sans droit de vote. Interdites aux personnes des États-Unis, non proposées au Royaume-Uni, au Canada ni en Australie. Le prix peut s'écarter de celui de la Bourse, surtout quand elle est fermée, et l'émetteur peut suspendre les transferts.</p>
       </div>
       <div class="feature-visual">
         <div class="panel list">
-          <div class="panel-bar"><strong>Mes actions</strong><span>Cours réels · 7 jours</span></div>
+          <div class="panel-bar"><strong>Mes actions</strong><span>Exemple · 7 jours</span></div>
           <div class="rows">
             <div class="stock-row reveal" style="--d: 0.1s">
               <img class="stock-logo" src="assets/xstocks/aaplx.png" alt="">
               <span><span class="stock-name">Apple</span><br><span class="stock-sym">AAPLx</span></span>
               <svg class="spark up" viewBox="0 0 120 40" preserveAspectRatio="none" aria-hidden="true" style="--d: 0.2s"><defs><linearGradient id="spark-aaplx" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="spark-stop"/><stop offset="1" class="spark-stop end"/></linearGradient></defs><path class="area" d="M0.0 29.9 L0.7 32.5 L1.4 34.9 L2.2 29.1 L2.9 29.7 L3.6 32.9 L4.3 33.6 L5.0 33.5 L5.7 36.2 L6.5 30.5 L7.2 32.7 L7.9 31.1 L8.6 33.0 L9.3 33.6 L10.1 31.2 L10.8 30.2 L11.5 33.4 L12.2 31.0 L12.9 32.5 L13.7 30.8 L14.4 32.9 L15.1 32.1 L15.8 29.4 L16.5 32.0 L17.2 30.0 L18.0 28.9 L18.7 31.4 L19.4 30.0 L20.1 30.6 L20.8 33.2 L21.6 31.7 L22.3 33.3 L23.0 31.9 L23.7 34.2 L24.4 31.4 L25.1 33.1 L25.9 37.0 L26.6 28.1 L27.3 29.8 L28.0 31.6 L28.7 27.8 L29.5 32.1 L30.2 31.7 L30.9 33.1 L31.6 30.3 L32.3 29.5 L33.1 33.1 L33.8 27.8 L34.5 33.6 L35.2 33.1 L35.9 32.7 L36.6 29.8 L37.4 30.2 L38.1 32.6 L38.8 33.3 L39.5 32.8 L40.2 32.7 L41.0 33.2 L41.7 32.0 L42.4 33.2 L43.1 33.2 L43.8 36.8 L44.6 29.9 L45.3 32.9 L46.0 35.5 L46.7 34.2 L47.4 32.4 L48.1 30.5 L48.9 28.9 L49.6 28.5 L50.3 30.3 L51.0 30.3 L51.7 27.5 L52.5 32.7 L53.2 29.4 L53.9 32.9 L54.6 27.7 L55.3 32.7 L56.0 28.5 L56.8 30.3 L57.5 28.8 L58.2 25.9 L58.9 23.4 L59.6 21.6 L60.4 20.6 L61.1 24.0 L61.8 28.6 L62.5 25.1 L63.2 24.0 L64.0 21.2 L64.7 20.3 L65.4 20.4 L66.1 21.3 L66.8 22.2 L67.5 22.9 L68.3 18.7 L69.0 19.2 L69.7 21.7 L70.4 21.7 L71.1 22.2 L71.9 20.8 L72.6 22.7 L73.3 23.8 L74.0 17.9 L74.7 18.4 L75.4 18.1 L76.2 19.6 L76.9 18.3 L77.6 20.1 L78.3 16.3 L79.0 16.3 L79.8 16.7 L80.5 11.8 L81.2 13.8 L81.9 3.0 L82.6 6.6 L83.4 6.5 L84.1 12.1 L84.8 4.8 L85.5 8.0 L86.2 8.0 L86.9 4.8 L87.7 6.9 L88.4 8.3 L89.1 8.6 L89.8 9.6 L90.5 17.4 L91.3 17.6 L92.0 28.0 L92.7 28.5 L93.4 27.6 L94.1 30.7 L94.9 34.8 L95.6 33.8 L96.3 29.1 L97.0 24.6 L97.7 23.6 L98.4 25.7 L99.2 15.7 L99.9 20.5 L100.6 22.6 L101.3 22.1 L102.0 22.7 L102.8 20.2 L103.5 23.1 L104.2 20.4 L104.9 19.7 L105.6 22.1 L106.3 21.9 L107.1 21.7 L107.8 19.7 L108.5 22.5 L109.2 22.8 L109.9 22.8 L110.7 22.9 L111.4 22.9 L112.1 20.6 L112.8 22.7 L113.5 19.7 L114.3 22.0 L115.0 22.0 L115.7 22.0 L116.4 21.0 L117.1 21.1 L117.8 21.0 L118.6 20.5 L119.3 20.3 L120.0 22.7 L120 40 L0 40 Z" fill="url(#spark-aaplx)"/><path class="line" d="M0.0 29.9 L0.7 32.5 L1.4 34.9 L2.2 29.1 L2.9 29.7 L3.6 32.9 L4.3 33.6 L5.0 33.5 L5.7 36.2 L6.5 30.5 L7.2 32.7 L7.9 31.1 L8.6 33.0 L9.3 33.6 L10.1 31.2 L10.8 30.2 L11.5 33.4 L12.2 31.0 L12.9 32.5 L13.7 30.8 L14.4 32.9 L15.1 32.1 L15.8 29.4 L16.5 32.0 L17.2 30.0 L18.0 28.9 L18.7 31.4 L19.4 30.0 L20.1 30.6 L20.8 33.2 L21.6 31.7 L22.3 33.3 L23.0 31.9 L23.7 34.2 L24.4 31.4 L25.1 33.1 L25.9 37.0 L26.6 28.1 L27.3 29.8 L28.0 31.6 L28.7 27.8 L29.5 32.1 L30.2 31.7 L30.9 33.1 L31.6 30.3 L32.3 29.5 L33.1 33.1 L33.8 27.8 L34.5 33.6 L35.2 33.1 L35.9 32.7 L36.6 29.8 L37.4 30.2 L38.1 32.6 L38.8 33.3 L39.5 32.8 L40.2 32.7 L41.0 33.2 L41.7 32.0 L42.4 33.2 L43.1 33.2 L43.8 36.8 L44.6 29.9 L45.3 32.9 L46.0 35.5 L46.7 34.2 L47.4 32.4 L48.1 30.5 L48.9 28.9 L49.6 28.5 L50.3 30.3 L51.0 30.3 L51.7 27.5 L52.5 32.7 L53.2 29.4 L53.9 32.9 L54.6 27.7 L55.3 32.7 L56.0 28.5 L56.8 30.3 L57.5 28.8 L58.2 25.9 L58.9 23.4 L59.6 21.6 L60.4 20.6 L61.1 24.0 L61.8 28.6 L62.5 25.1 L63.2 24.0 L64.0 21.2 L64.7 20.3 L65.4 20.4 L66.1 21.3 L66.8 22.2 L67.5 22.9 L68.3 18.7 L69.0 19.2 L69.7 21.7 L70.4 21.7 L71.1 22.2 L71.9 20.8 L72.6 22.7 L73.3 23.8 L74.0 17.9 L74.7 18.4 L75.4 18.1 L76.2 19.6 L76.9 18.3 L77.6 20.1 L78.3 16.3 L79.0 16.3 L79.8 16.7 L80.5 11.8 L81.2 13.8 L81.9 3.0 L82.6 6.6 L83.4 6.5 L84.1 12.1 L84.8 4.8 L85.5 8.0 L86.2 8.0 L86.9 4.8 L87.7 6.9 L88.4 8.3 L89.1 8.6 L89.8 9.6 L90.5 17.4 L91.3 17.6 L92.0 28.0 L92.7 28.5 L93.4 27.6 L94.1 30.7 L94.9 34.8 L95.6 33.8 L96.3 29.1 L97.0 24.6 L97.7 23.6 L98.4 25.7 L99.2 15.7 L99.9 20.5 L100.6 22.6 L101.3 22.1 L102.0 22.7 L102.8 20.2 L103.5 23.1 L104.2 20.4 L104.9 19.7 L105.6 22.1 L106.3 21.9 L107.1 21.7 L107.8 19.7 L108.5 22.5 L109.2 22.8 L109.9 22.8 L110.7 22.9 L111.4 22.9 L112.1 20.6 L112.8 22.7 L113.5 19.7 L114.3 22.0 L115.0 22.0 L115.7 22.0 L116.4 21.0 L117.1 21.1 L117.8 21.0 L118.6 20.5 L119.3 20.3 L120.0 22.7" pathLength="1"/></svg>
-              <span class="stock-price">335,57 $<span class="up">▲ 0,61 %</span></span>
+              <span class="stock-price">335,57 $<span class="up">▲ 0,61 %</span></span>
             </div>
             <div class="stock-row reveal" style="--d: 0.2s">
               <img class="stock-logo" src="assets/xstocks/nvdax.png" alt="">
               <span><span class="stock-name">NVIDIA</span><br><span class="stock-sym">NVDAx</span></span>
               <svg class="spark down" viewBox="0 0 120 40" preserveAspectRatio="none" aria-hidden="true" style="--d: 0.3s"><defs><linearGradient id="spark-nvdax" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="spark-stop"/><stop offset="1" class="spark-stop end"/></linearGradient></defs><path class="area" d="M0.0 21.7 L0.7 21.8 L1.4 22.7 L2.2 23.0 L2.9 23.7 L3.6 23.1 L4.3 22.5 L5.0 22.9 L5.7 22.5 L6.5 22.0 L7.2 22.3 L7.9 22.2 L8.6 22.4 L9.3 22.2 L10.1 22.1 L10.8 20.1 L11.5 22.4 L12.2 22.3 L12.9 22.4 L13.7 21.7 L14.4 21.8 L15.1 22.0 L15.8 20.7 L16.5 21.4 L17.2 20.5 L18.0 19.4 L18.7 20.4 L19.4 21.2 L20.1 20.8 L20.8 22.1 L21.6 21.4 L22.3 20.5 L23.0 20.7 L23.7 21.2 L24.4 22.6 L25.1 21.8 L25.9 20.9 L26.6 16.1 L27.3 16.4 L28.0 17.3 L28.7 17.3 L29.5 15.1 L30.2 11.0 L30.9 11.4 L31.6 10.4 L32.3 10.0 L33.1 10.4 L33.8 8.7 L34.5 9.7 L35.2 10.0 L35.9 10.2 L36.6 10.3 L37.4 10.6 L38.1 9.7 L38.8 8.5 L39.5 8.1 L40.2 7.3 L41.0 7.7 L41.7 6.6 L42.4 5.4 L43.1 4.8 L43.8 3.0 L44.6 3.5 L45.3 5.0 L46.0 7.8 L46.7 8.7 L47.4 7.7 L48.1 11.4 L48.9 10.2 L49.6 10.2 L50.3 8.2 L51.0 9.1 L51.7 8.5 L52.5 9.0 L53.2 8.8 L53.9 7.8 L54.6 8.0 L55.3 8.6 L56.0 9.4 L56.8 9.0 L57.5 10.2 L58.2 11.7 L58.9 12.4 L59.6 15.2 L60.4 16.8 L61.1 12.9 L61.8 16.5 L62.5 16.4 L63.2 17.4 L64.0 17.6 L64.7 16.5 L65.4 16.2 L66.1 15.5 L66.8 15.1 L67.5 15.9 L68.3 15.0 L69.0 15.5 L69.7 14.8 L70.4 15.3 L71.1 16.7 L71.9 16.4 L72.6 16.7 L73.3 19.1 L74.0 19.9 L74.7 19.8 L75.4 19.7 L76.2 21.1 L76.9 22.3 L77.6 21.6 L78.3 24.1 L79.0 18.8 L79.8 21.7 L80.5 28.1 L81.2 34.3 L81.9 35.0 L82.6 33.7 L83.4 31.8 L84.1 31.6 L84.8 31.4 L85.5 32.9 L86.2 32.1 L86.9 29.6 L87.7 30.5 L88.4 29.3 L89.1 28.9 L89.8 27.6 L90.5 27.0 L91.3 25.8 L92.0 23.7 L92.7 23.8 L93.4 23.2 L94.1 24.3 L94.9 24.9 L95.6 32.9 L96.3 31.9 L97.0 36.9 L97.7 36.9 L98.4 36.3 L99.2 36.1 L99.9 37.0 L100.6 36.4 L101.3 35.7 L102.0 36.6 L102.8 36.5 L103.5 35.6 L104.2 35.0 L104.9 34.9 L105.6 34.1 L106.3 34.2 L107.1 34.4 L107.8 35.3 L108.5 35.2 L109.2 35.4 L109.9 34.8 L110.7 35.0 L111.4 34.7 L112.1 34.6 L112.8 34.6 L113.5 34.5 L114.3 33.8 L115.0 34.4 L115.7 34.5 L116.4 34.1 L117.1 34.1 L117.8 33.9 L118.6 33.2 L119.3 33.9 L120.0 34.0 L120 40 L0 40 Z" fill="url(#spark-nvdax)"/><path class="line" d="M0.0 21.7 L0.7 21.8 L1.4 22.7 L2.2 23.0 L2.9 23.7 L3.6 23.1 L4.3 22.5 L5.0 22.9 L5.7 22.5 L6.5 22.0 L7.2 22.3 L7.9 22.2 L8.6 22.4 L9.3 22.2 L10.1 22.1 L10.8 20.1 L11.5 22.4 L12.2 22.3 L12.9 22.4 L13.7 21.7 L14.4 21.8 L15.1 22.0 L15.8 20.7 L16.5 21.4 L17.2 20.5 L18.0 19.4 L18.7 20.4 L19.4 21.2 L20.1 20.8 L20.8 22.1 L21.6 21.4 L22.3 20.5 L23.0 20.7 L23.7 21.2 L24.4 22.6 L25.1 21.8 L25.9 20.9 L26.6 16.1 L27.3 16.4 L28.0 17.3 L28.7 17.3 L29.5 15.1 L30.2 11.0 L30.9 11.4 L31.6 10.4 L32.3 10.0 L33.1 10.4 L33.8 8.7 L34.5 9.7 L35.2 10.0 L35.9 10.2 L36.6 10.3 L37.4 10.6 L38.1 9.7 L38.8 8.5 L39.5 8.1 L40.2 7.3 L41.0 7.7 L41.7 6.6 L42.4 5.4 L43.1 4.8 L43.8 3.0 L44.6 3.5 L45.3 5.0 L46.0 7.8 L46.7 8.7 L47.4 7.7 L48.1 11.4 L48.9 10.2 L49.6 10.2 L50.3 8.2 L51.0 9.1 L51.7 8.5 L52.5 9.0 L53.2 8.8 L53.9 7.8 L54.6 8.0 L55.3 8.6 L56.0 9.4 L56.8 9.0 L57.5 10.2 L58.2 11.7 L58.9 12.4 L59.6 15.2 L60.4 16.8 L61.1 12.9 L61.8 16.5 L62.5 16.4 L63.2 17.4 L64.0 17.6 L64.7 16.5 L65.4 16.2 L66.1 15.5 L66.8 15.1 L67.5 15.9 L68.3 15.0 L69.0 15.5 L69.7 14.8 L70.4 15.3 L71.1 16.7 L71.9 16.4 L72.6 16.7 L73.3 19.1 L74.0 19.9 L74.7 19.8 L75.4 19.7 L76.2 21.1 L76.9 22.3 L77.6 21.6 L78.3 24.1 L79.0 18.8 L79.8 21.7 L80.5 28.1 L81.2 34.3 L81.9 35.0 L82.6 33.7 L83.4 31.8 L84.1 31.6 L84.8 31.4 L85.5 32.9 L86.2 32.1 L86.9 29.6 L87.7 30.5 L88.4 29.3 L89.1 28.9 L89.8 27.6 L90.5 27.0 L91.3 25.8 L92.0 23.7 L92.7 23.8 L93.4 23.2 L94.1 24.3 L94.9 24.9 L95.6 32.9 L96.3 31.9 L97.0 36.9 L97.7 36.9 L98.4 36.3 L99.2 36.1 L99.9 37.0 L100.6 36.4 L101.3 35.7 L102.0 36.6 L102.8 36.5 L103.5 35.6 L104.2 35.0 L104.9 34.9 L105.6 34.1 L106.3 34.2 L107.1 34.4 L107.8 35.3 L108.5 35.2 L109.2 35.4 L109.9 34.8 L110.7 35.0 L111.4 34.7 L112.1 34.6 L112.8 34.6 L113.5 34.5 L114.3 33.8 L115.0 34.4 L115.7 34.5 L116.4 34.1 L117.1 34.1 L117.8 33.9 L118.6 33.2 L119.3 33.9 L120.0 34.0" pathLength="1"/></svg>
-              <span class="stock-price">230,39 $<span class="down">▼ 2,00 %</span></span>
+              <span class="stock-price">230,39 $<span class="down">▼ 2,00 %</span></span>
             </div>
             <div class="stock-row reveal" style="--d: 0.3s">
               <img class="stock-logo" src="assets/xstocks/tslax.png" alt="">
               <span><span class="stock-name">Tesla</span><br><span class="stock-sym">TSLAx</span></span>
               <svg class="spark up" viewBox="0 0 120 40" preserveAspectRatio="none" aria-hidden="true" style="--d: 0.4s"><defs><linearGradient id="spark-tslax" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="spark-stop"/><stop offset="1" class="spark-stop end"/></linearGradient></defs><path class="area" d="M0.0 31.0 L0.7 31.9 L1.4 31.7 L2.2 30.3 L2.9 30.6 L3.6 31.2 L4.3 31.1 L5.0 31.2 L5.7 31.1 L6.5 30.3 L7.2 30.1 L7.9 31.5 L8.6 31.6 L9.3 29.7 L10.1 29.4 L10.8 28.5 L11.5 30.0 L12.2 28.9 L12.9 29.4 L13.7 31.7 L14.4 28.7 L15.1 29.5 L15.8 29.2 L16.5 29.4 L17.2 26.7 L18.0 27.9 L18.7 29.3 L19.4 30.0 L20.1 29.7 L20.8 30.2 L21.6 29.3 L22.3 29.3 L23.0 30.8 L23.7 32.1 L24.4 32.4 L25.1 37.0 L25.9 35.9 L26.6 22.8 L27.3 21.0 L28.0 20.4 L28.7 18.2 L29.5 16.5 L30.2 13.7 L30.9 18.4 L31.6 16.3 L32.3 17.6 L33.1 16.9 L33.8 16.0 L34.5 14.4 L35.2 15.8 L35.9 16.3 L36.6 14.9 L37.4 14.9 L38.1 15.1 L38.8 14.2 L39.5 14.2 L40.2 13.5 L41.0 13.1 L41.7 11.8 L42.4 10.6 L43.1 12.0 L43.8 15.0 L44.6 14.4 L45.3 12.8 L46.0 13.1 L46.7 15.2 L47.4 16.0 L48.1 15.0 L48.9 15.5 L49.6 15.8 L50.3 15.3 L51.0 15.8 L51.7 15.8 L52.5 17.0 L53.2 19.0 L53.9 19.0 L54.6 19.0 L55.3 19.9 L56.0 19.5 L56.8 18.4 L57.5 19.4 L58.2 20.0 L58.9 20.7 L59.6 18.7 L60.4 19.9 L61.1 19.6 L61.8 24.3 L62.5 22.6 L63.2 23.7 L64.0 21.6 L64.7 21.0 L65.4 18.7 L66.1 20.4 L66.8 20.5 L67.5 20.5 L68.3 19.3 L69.0 19.9 L69.7 20.3 L70.4 20.2 L71.1 22.0 L71.9 22.2 L72.6 21.3 L73.3 22.6 L74.0 22.7 L74.7 24.9 L75.4 23.6 L76.2 25.4 L76.9 25.7 L77.6 26.4 L78.3 29.8 L79.0 28.0 L79.8 30.6 L80.5 31.7 L81.2 32.5 L81.9 30.6 L82.6 23.7 L83.4 24.7 L84.1 24.1 L84.8 24.1 L85.5 24.7 L86.2 25.5 L86.9 21.8 L87.7 22.6 L88.4 20.9 L89.1 20.4 L89.8 19.6 L90.5 19.9 L91.3 18.0 L92.0 16.4 L92.7 17.0 L93.4 17.4 L94.1 15.1 L94.9 14.1 L95.6 7.1 L96.3 3.0 L97.0 9.9 L97.7 10.0 L98.4 9.7 L99.2 8.6 L99.9 10.7 L100.6 11.4 L101.3 10.9 L102.0 10.9 L102.8 10.8 L103.5 10.4 L104.2 10.2 L104.9 10.1 L105.6 10.6 L106.3 11.1 L107.1 10.8 L107.8 11.1 L108.5 10.7 L109.2 10.8 L109.9 11.2 L110.7 11.2 L111.4 10.5 L112.1 11.3 L112.8 11.2 L113.5 10.3 L114.3 11.0 L115.0 11.5 L115.7 10.9 L116.4 11.3 L117.1 11.0 L117.8 11.3 L118.6 10.9 L119.3 11.3 L120.0 11.3 L120 40 L0 40 Z" fill="url(#spark-tslax)"/><path class="line" d="M0.0 31.0 L0.7 31.9 L1.4 31.7 L2.2 30.3 L2.9 30.6 L3.6 31.2 L4.3 31.1 L5.0 31.2 L5.7 31.1 L6.5 30.3 L7.2 30.1 L7.9 31.5 L8.6 31.6 L9.3 29.7 L10.1 29.4 L10.8 28.5 L11.5 30.0 L12.2 28.9 L12.9 29.4 L13.7 31.7 L14.4 28.7 L15.1 29.5 L15.8 29.2 L16.5 29.4 L17.2 26.7 L18.0 27.9 L18.7 29.3 L19.4 30.0 L20.1 29.7 L20.8 30.2 L21.6 29.3 L22.3 29.3 L23.0 30.8 L23.7 32.1 L24.4 32.4 L25.1 37.0 L25.9 35.9 L26.6 22.8 L27.3 21.0 L28.0 20.4 L28.7 18.2 L29.5 16.5 L30.2 13.7 L30.9 18.4 L31.6 16.3 L32.3 17.6 L33.1 16.9 L33.8 16.0 L34.5 14.4 L35.2 15.8 L35.9 16.3 L36.6 14.9 L37.4 14.9 L38.1 15.1 L38.8 14.2 L39.5 14.2 L40.2 13.5 L41.0 13.1 L41.7 11.8 L42.4 10.6 L43.1 12.0 L43.8 15.0 L44.6 14.4 L45.3 12.8 L46.0 13.1 L46.7 15.2 L47.4 16.0 L48.1 15.0 L48.9 15.5 L49.6 15.8 L50.3 15.3 L51.0 15.8 L51.7 15.8 L52.5 17.0 L53.2 19.0 L53.9 19.0 L54.6 19.0 L55.3 19.9 L56.0 19.5 L56.8 18.4 L57.5 19.4 L58.2 20.0 L58.9 20.7 L59.6 18.7 L60.4 19.9 L61.1 19.6 L61.8 24.3 L62.5 22.6 L63.2 23.7 L64.0 21.6 L64.7 21.0 L65.4 18.7 L66.1 20.4 L66.8 20.5 L67.5 20.5 L68.3 19.3 L69.0 19.9 L69.7 20.3 L70.4 20.2 L71.1 22.0 L71.9 22.2 L72.6 21.3 L73.3 22.6 L74.0 22.7 L74.7 24.9 L75.4 23.6 L76.2 25.4 L76.9 25.7 L77.6 26.4 L78.3 29.8 L79.0 28.0 L79.8 30.6 L80.5 31.7 L81.2 32.5 L81.9 30.6 L82.6 23.7 L83.4 24.7 L84.1 24.1 L84.8 24.1 L85.5 24.7 L86.2 25.5 L86.9 21.8 L87.7 22.6 L88.4 20.9 L89.1 20.4 L89.8 19.6 L90.5 19.9 L91.3 18.0 L92.0 16.4 L92.7 17.0 L93.4 17.4 L94.1 15.1 L94.9 14.1 L95.6 7.1 L96.3 3.0 L97.0 9.9 L97.7 10.0 L98.4 9.7 L99.2 8.6 L99.9 10.7 L100.6 11.4 L101.3 10.9 L102.0 10.9 L102.8 10.8 L103.5 10.4 L104.2 10.2 L104.9 10.1 L105.6 10.6 L106.3 11.1 L107.1 10.8 L107.8 11.1 L108.5 10.7 L109.2 10.8 L109.9 11.2 L110.7 11.2 L111.4 10.5 L112.1 11.3 L112.8 11.2 L113.5 10.3 L114.3 11.0 L115.0 11.5 L115.7 10.9 L116.4 11.3 L117.1 11.0 L117.8 11.3 L118.6 10.9 L119.3 11.3 L120.0 11.3" pathLength="1"/></svg>
-              <span class="stock-price">382,26 $<span class="up">▲ 2,97 %</span></span>
+              <span class="stock-price">382,26 $<span class="up">▲ 2,97 %</span></span>
             </div>
             <div class="stock-row reveal" style="--d: 0.4s">
               <img class="stock-logo" src="assets/xstocks/spyx.png" alt="">
               <span><span class="stock-name">S&amp;P 500</span><br><span class="stock-sym">SPYx</span></span>
               <svg class="spark up" viewBox="0 0 120 40" preserveAspectRatio="none" aria-hidden="true" style="--d: 0.5s"><defs><linearGradient id="spark-spyx" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="spark-stop"/><stop offset="1" class="spark-stop end"/></linearGradient></defs><path class="area" d="M0.0 31.0 L0.7 30.7 L1.4 31.3 L2.2 30.4 L2.9 31.1 L3.6 30.5 L4.3 24.5 L5.0 31.7 L5.7 32.5 L6.5 31.2 L7.2 31.0 L7.9 31.3 L8.6 30.9 L9.3 31.0 L10.1 31.3 L10.8 31.4 L11.5 32.1 L12.2 31.3 L12.9 30.8 L13.7 30.8 L14.4 30.0 L15.1 31.1 L15.8 31.0 L16.5 31.4 L17.2 31.4 L18.0 31.4 L18.7 33.5 L19.4 35.0 L20.1 34.8 L20.8 35.9 L21.6 35.6 L22.3 35.7 L23.0 35.5 L23.7 37.0 L24.4 35.3 L25.1 35.0 L25.9 36.1 L26.6 31.6 L27.3 26.2 L28.0 24.5 L28.7 22.2 L29.5 20.8 L30.2 19.2 L30.9 19.2 L31.6 18.8 L32.3 18.4 L33.1 18.7 L33.8 17.5 L34.5 18.2 L35.2 18.7 L35.9 18.9 L36.6 19.2 L37.4 19.2 L38.1 18.8 L38.8 17.3 L39.5 16.9 L40.2 16.2 L41.0 16.4 L41.7 14.8 L42.4 11.0 L43.1 9.7 L43.8 6.8 L44.6 4.6 L45.3 3.0 L46.0 5.7 L46.7 6.3 L47.4 5.9 L48.1 7.8 L48.9 6.1 L49.6 4.8 L50.3 5.9 L51.0 6.4 L51.7 12.3 L52.5 7.5 L53.2 7.1 L53.9 6.5 L54.6 6.8 L55.3 6.3 L56.0 7.7 L56.8 4.3 L57.5 7.4 L58.2 9.4 L58.9 12.0 L59.6 14.2 L60.4 15.7 L61.1 19.4 L61.8 20.7 L62.5 16.4 L63.2 16.2 L64.0 17.1 L64.7 13.4 L65.4 14.2 L66.1 6.1 L66.8 14.9 L67.5 13.9 L68.3 3.8 L69.0 15.0 L69.7 13.7 L70.4 14.3 L71.1 15.3 L71.9 14.3 L72.6 14.1 L73.3 22.9 L74.0 20.1 L74.7 20.5 L75.4 20.6 L76.2 29.8 L76.9 20.2 L77.6 23.2 L78.3 19.2 L79.0 22.0 L79.8 21.9 L80.5 24.6 L81.2 28.0 L81.9 24.6 L82.6 23.7 L83.4 21.5 L84.1 20.0 L84.8 27.4 L85.5 21.8 L86.2 19.7 L86.9 18.3 L87.7 12.3 L88.4 16.9 L89.1 16.9 L89.8 16.4 L90.5 16.8 L91.3 15.4 L92.0 14.0 L92.7 14.4 L93.4 15.8 L94.1 14.4 L94.9 24.2 L95.6 18.0 L96.3 14.0 L97.0 13.9 L97.7 11.7 L98.4 11.3 L99.2 10.0 L99.9 6.6 L100.6 8.9 L101.3 9.4 L102.0 9.9 L102.8 10.0 L103.5 9.8 L104.2 8.0 L104.9 7.6 L105.6 7.7 L106.3 6.6 L107.1 6.3 L107.8 7.0 L108.5 7.2 L109.2 8.3 L109.9 8.1 L110.7 8.7 L111.4 8.2 L112.1 8.8 L112.8 8.7 L113.5 8.3 L114.3 9.0 L115.0 8.9 L115.7 9.3 L116.4 8.8 L117.1 9.2 L117.8 9.3 L118.6 8.6 L119.3 8.5 L120.0 9.6 L120 40 L0 40 Z" fill="url(#spark-spyx)"/><path class="line" d="M0.0 31.0 L0.7 30.7 L1.4 31.3 L2.2 30.4 L2.9 31.1 L3.6 30.5 L4.3 24.5 L5.0 31.7 L5.7 32.5 L6.5 31.2 L7.2 31.0 L7.9 31.3 L8.6 30.9 L9.3 31.0 L10.1 31.3 L10.8 31.4 L11.5 32.1 L12.2 31.3 L12.9 30.8 L13.7 30.8 L14.4 30.0 L15.1 31.1 L15.8 31.0 L16.5 31.4 L17.2 31.4 L18.0 31.4 L18.7 33.5 L19.4 35.0 L20.1 34.8 L20.8 35.9 L21.6 35.6 L22.3 35.7 L23.0 35.5 L23.7 37.0 L24.4 35.3 L25.1 35.0 L25.9 36.1 L26.6 31.6 L27.3 26.2 L28.0 24.5 L28.7 22.2 L29.5 20.8 L30.2 19.2 L30.9 19.2 L31.6 18.8 L32.3 18.4 L33.1 18.7 L33.8 17.5 L34.5 18.2 L35.2 18.7 L35.9 18.9 L36.6 19.2 L37.4 19.2 L38.1 18.8 L38.8 17.3 L39.5 16.9 L40.2 16.2 L41.0 16.4 L41.7 14.8 L42.4 11.0 L43.1 9.7 L43.8 6.8 L44.6 4.6 L45.3 3.0 L46.0 5.7 L46.7 6.3 L47.4 5.9 L48.1 7.8 L48.9 6.1 L49.6 4.8 L50.3 5.9 L51.0 6.4 L51.7 12.3 L52.5 7.5 L53.2 7.1 L53.9 6.5 L54.6 6.8 L55.3 6.3 L56.0 7.7 L56.8 4.3 L57.5 7.4 L58.2 9.4 L58.9 12.0 L59.6 14.2 L60.4 15.7 L61.1 19.4 L61.8 20.7 L62.5 16.4 L63.2 16.2 L64.0 17.1 L64.7 13.4 L65.4 14.2 L66.1 6.1 L66.8 14.9 L67.5 13.9 L68.3 3.8 L69.0 15.0 L69.7 13.7 L70.4 14.3 L71.1 15.3 L71.9 14.3 L72.6 14.1 L73.3 22.9 L74.0 20.1 L74.7 20.5 L75.4 20.6 L76.2 29.8 L76.9 20.2 L77.6 23.2 L78.3 19.2 L79.0 22.0 L79.8 21.9 L80.5 24.6 L81.2 28.0 L81.9 24.6 L82.6 23.7 L83.4 21.5 L84.1 20.0 L84.8 27.4 L85.5 21.8 L86.2 19.7 L86.9 18.3 L87.7 12.3 L88.4 16.9 L89.1 16.9 L89.8 16.4 L90.5 16.8 L91.3 15.4 L92.0 14.0 L92.7 14.4 L93.4 15.8 L94.1 14.4 L94.9 24.2 L95.6 18.0 L96.3 14.0 L97.0 13.9 L97.7 11.7 L98.4 11.3 L99.2 10.0 L99.9 6.6 L100.6 8.9 L101.3 9.4 L102.0 9.9 L102.8 10.0 L103.5 9.8 L104.2 8.0 L104.9 7.6 L105.6 7.7 L106.3 6.6 L107.1 6.3 L107.8 7.0 L108.5 7.2 L109.2 8.3 L109.9 8.1 L110.7 8.7 L111.4 8.2 L112.1 8.8 L112.8 8.7 L113.5 8.3 L114.3 9.0 L115.0 8.9 L115.7 9.3 L116.4 8.8 L117.1 9.2 L117.8 9.3 L118.6 8.6 L119.3 8.5 L120.0 9.6" pathLength="1"/></svg>
-              <span class="stock-price">778,56 $<span class="up">▲ 1,04 %</span></span>
+              <span class="stock-price">778,56 $<span class="up">▲ 1,04 %</span></span>
             </div>
           </div>
         </div>
@@ -303,17 +300,18 @@
       <div class="feature-copy">
         <span class="eyebrow"><span class="num">05</span> Échanges</span>
         <h2>Changez de crypto sans ouvrir de compte nulle part.</h2>
-        <p class="lead">L'app interroge plusieurs services d'échange décentralisés et vous propose le meilleur prix. Vos fonds partent de votre portefeuille et y reviennent : aucune plateforme ne les garde entre-temps.</p>
+        <p class="lead">L'app vous relie à plusieurs services d'échange. Quand plusieurs conviennent, elle en recommande un, selon un ordre fixé d'avance et non selon le prix du moment : vous pouvez en choisir un autre et comparer. Entre deux réseaux, le service détient vos fonds le temps de l'échange, puis envoie la nouvelle crypto à votre adresse.</p>
         <ul class="ticks">
-          <li>THORChain, Maya, Jupiter, CoW Protocol, LI.FI, NEAR Intents, Chainflip et MoonPay Trade.</li>
-          <li><strong>Chaque transaction est vérifiée avant d'être signée</strong> : l'app contrôle que ce qui part et ce qui revient correspond bien au devis.</li>
-          <li>Frais de l'app de 0 à 1 % selon le service, toujours affichés avant de confirmer.</li>
+          <li>THORChain, Maya, Jupiter, CoW Protocol, LI.FI, SwapKit (NEAR Intents et Chainflip) et MoonPay Trade.</li>
+          <li><strong>Chaque transaction est vérifiée avant d'être signée</strong> : l'app contrôle ce qui quitte votre portefeuille. Quand elle ne peut pas vérifier l'arrivée (certains échanges entre deux réseaux), la fenêtre de confirmation vous le dit.</li>
+          <li>Frais de l'app de 0 à 1 % selon le service, toujours affichés avant de confirmer. Le service prend aussi les siens, déjà comptés dans le montant annoncé.</li>
+          <li>Avant de confirmer, vous voyez le montant attendu et, quand le prix est connu, l'écart avec le cours du marché, frais compris.</li>
         </ul>
       </div>
       <div class="feature-visual">
         <div class="panel">
           <div class="panel-title">Convertir</div>
-          <div class="panel-label">Exemple : de Bitcoin vers Ethereum</div>
+          <div class="panel-label">Exemple : de Bitcoin vers Ethereum</div>
           <div style="margin-top: 22px">
             <div class="swap-box">
               <div class="swap-label">Vous envoyez</div>
@@ -326,9 +324,9 @@
             </div>
           </div>
           <div class="quotes">
-            <div class="quote best reveal" style="--d: 0.3s"><b>THORChain<span class="q-best">MEILLEUR PRIX</span></b><span class="q-out">0,3021 ETH</span></div>
-            <div class="quote reveal" style="--d: 0.45s"><b>NEAR Intents</b><span class="q-out">0,3012 ETH</span></div>
-            <div class="quote reveal" style="--d: 0.6s"><b>Chainflip</b><span class="q-out">0,3009 ETH</span></div>
+            <div class="quote best reveal" style="--d: 0.3s"><b>THORChain<span class="q-best">CHOISI</span></b><span class="q-out">0,3021 ETH</span></div>
+            <div class="quote reveal" style="--d: 0.45s"><b>LI.FI</b><span class="q-other">autre choix</span></div>
+            <div class="quote reveal" style="--d: 0.6s"><b>Maya</b><span class="q-other">autre choix</span></div>
           </div>
           <div class="verified reveal" style="--d: 1.4s">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.2 8.3-8 9-4.8-.7-8-4.5-8-9V6z"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/></svg>
@@ -346,23 +344,25 @@
         <div class="feature-copy">
           <span class="eyebrow"><span class="num">06</span> Sécurité</span>
           <h2>Des protections que vous voyez, pas seulement des promesses.</h2>
-          <p class="lead">Chacune répond à une arnaque ou à une attaque réelle, déjà vue sur d'autres portefeuilles. La plus importante : avant chaque envoi, c'est Windows qui vous montre le destinataire et le montant, pas une page que l'on pourrait truquer.</p>
+          <p class="lead">Chacune répond à un risque réel : une arnaque, un vol ou une erreur. La plus importante : avant chaque envoi, c'est Windows qui vous montre le destinataire et le montant, pas une page que l'on pourrait truquer.</p>
         </div>
         <div class="feature-visual" style="flex-direction: column; align-items: center;">
-          <div class="dialog" role="img" aria-label="Fenêtre de confirmation Windows : réseau Bitcoin, destinataire, montant 0,004 BTC, frais environ 0,13 dollar, boutons OK et Annuler">
-            <div class="dialog-bar"><span>OpenPGP Wallet</span><span aria-hidden="true">✕</span></div>
+          <div class="dialog" role="img" aria-label="Fenêtre de confirmation Windows : réseau Bitcoin, profil, adresse complète du destinataire, montant 0,004 BTC, frais en BTC, boutons OK et Annuler">
+            <div class="dialog-bar"><span>Confirmer le virement</span><span aria-hidden="true">✕</span></div>
             <div class="dialog-body">
-              <div class="dialog-title">Confirmer l'envoi</div>
               <div class="dialog-lines">
-                Réseau : Bitcoin — fonds réels<br>
-                Destinataire : bc1q…w4x9<br>
-                Montant : 0,004 BTC<br>
-                Frais : ≈ 0,13 $
+                Réseau : Bitcoin — fonds réels<br>
+                Depuis le profil : Épargne<br>
+                Destinataire : bc1qw508d6qejxtdg4y5r3zarvary0c5xw7kv8f3t4<br>
+                Montant : 0,004 BTC<br>
+                Frais : 0,00000212 BTC<br>
+                <br>
+                Confirmer cet envoi ? C'est irréversible.
               </div>
             </div>
             <div class="dialog-actions"><span class="ok">OK</span><span>Annuler</span></div>
           </div>
-          <p class="dialog-caption">Une vraie fenêtre de Windows : même un affichage piraté ne peut pas la falsifier.</p>
+          <p class="dialog-caption">Une vraie fenêtre de Windows : même piratée, l'interface de l'app ne peut ni la falsifier ni s'en passer.</p>
         </div>
       </div>
 
@@ -373,23 +373,23 @@
         </div>
         <div class="shield reveal" style="--d: 0.1s">
           <span class="shield-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg></span>
-          <div><h3>Adresse piégée repérée</h3><p>Une adresse qui ressemble à celle d'un contact à un caractère près ? L'app vous prévient avant l'envoi (« empoisonnement d'adresse »).</p></div>
+          <div><h3>Adresse piégée repérée</h3><p>Une adresse qui imite le début et la fin de celle d'un contact (« empoisonnement d'adresse »), ou qui n'en diffère que d'un ou deux caractères ? L'app vous prévient avant l'envoi.</p></div>
         </div>
         <div class="shield reveal" style="--d: 0.15s">
           <span class="shield-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="19" r="2"/><circle cx="18" cy="5" r="2"/><path d="M8 19h8a3 3 0 0 0 0-6H8a3 3 0 0 1 0-6h8"/></svg></span>
-          <div><h3>Mauvais réseau signalé</h3><p>Une adresse d'un autre réseau est signalée avant l'envoi, pas après la perte, avec le bon réseau à choisir.</p></div>
+          <div><h3>Mauvais réseau signalé</h3><p>Une adresse d'un autre réseau, comme une adresse Bitcoin dans un envoi d'ETH, est signalée avant l'envoi, pas après la perte. Ethereum et les réseaux compatibles partagent les mêmes adresses : entre eux, vérifiez le réseau vous-même.</p></div>
         </div>
         <div class="shield reveal" style="--d: 0.2s">
           <span class="shield-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 11c0 3.5-1 6.5-3 9M8 6.5A6 6 0 0 1 18 11c0 2-.2 4-.7 5.8M5 9.5A8 8 0 0 0 4 13M12 15c-.3 2-1 4-2 5.5M15 19.5c.5-1.3.8-2.7 1-4.2"/><path d="M9 11a3 3 0 0 1 6 0"/></svg></span>
-          <div><h3>Ouvrir d'un regard</h3><p>Windows Hello : votre empreinte ou votre visage suffit pour ouvrir l'app, avec la protection de la puce de sécurité (TPM) de votre PC.</p></div>
+          <div><h3>Ouvrir d'un regard</h3><p>Windows Hello : votre empreinte ou votre visage suffit pour ouvrir l'app, avec la protection de la puce de sécurité (TPM) de votre PC.</p></div>
         </div>
         <div class="shield reveal" style="--d: 0.25s">
           <span class="shield-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg></span>
-          <div><h3>Verrouillage automatique</h3><p>L'app se referme après 10 minutes d'inactivité, et les erreurs de mot de passe répétées allongent l'attente avant le prochain essai.</p></div>
+          <div><h3>Verrouillage automatique</h3><p>L'app se verrouille après 10 minutes d'inactivité, et les erreurs de mot de passe répétées allongent l'attente avant le prochain essai.</p></div>
         </div>
         <div class="shield reveal" style="--d: 0.3s">
           <span class="shield-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M2 2l20 20"/></svg></span>
-          <div><h3>Rien chez nous</h3><p>Pas de compte, pas de serveur : votre clé ne quitte jamais votre ordinateur, et personne ne peut vous en fermer l'accès.</p></div>
+          <div><h3>Rien chez nous</h3><p>Pas de compte, pas de serveur : votre clé n'est jamais envoyée nulle part, et personne ne peut vous fermer l'accès à votre portefeuille.</p></div>
         </div>
       </div>
 
@@ -397,10 +397,9 @@
         <span class="honest-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg></span>
         <div>
           <h3>Ce qu'aucun logiciel ne peut garantir</h3>
-          <p>Si un virus contrôle déjà votre ordinateur pendant que vous l'utilisez, il peut épier ce que vous faites. C'est vrai pour tous les portefeuilles logiciels. Aujourd'hui, la parade est un Ledger ou un Trezor : la clé ne quitte jamais l'appareil, et vous vérifiez sur son propre écran. Pour le Zcash protégé, ce projet apporte aussi <strong>FROST</strong> : la signature partagée entre votre ordinateur et un second appareil, pour qu'un ordinateur infecté ne puisse plus rien envoyer seul. Il est dans le portefeuille depuis la v2.16 ; l'application pour téléphone qui servira de second appareil est la prochaine étape.</p>
+          <p>Si un virus contrôle déjà votre ordinateur pendant que vous l'utilisez, il peut voler votre mot de passe, puis vos fonds. C'est vrai pour tous les portefeuilles logiciels. La parade est un Ledger ou un Trezor : la clé ne quitte jamais l'appareil, et vous vérifiez l'adresse et le montant sur son propre écran. L'app les prend en charge pour Bitcoin, Solana, Ethereum et les réseaux compatibles, mais pas pour les jetons ni pour les autres réseaux, dont Zcash.</p>
         </div>
         <div class="honest-links">
-          <a class="deep-link accent" href="#sec-frost">Découvrir FROST →</a>
           <a class="deep-link" href="securite.html">La sécurité en détail →</a>
         </div>
       </div>
@@ -413,8 +412,8 @@
       <div class="feature-inner privacy-top">
         <div class="feature-copy">
           <span class="eyebrow"><span class="num">07</span> Vie privée</span>
-          <h2 class="privacy-title">Privacy is <span class="privacy-word">normal.</span></h2>
-          <p class="lead">Votre argent ne regarde que vous. Sur la plupart des blockchains, n'importe qui peut lire vos soldes et vos paiements, pour toujours. OpenPGP Wallet vous donne les outils pour que ce ne soit plus le cas.</p>
+          <h2 class="privacy-title" lang="en">Privacy is <span class="privacy-word">normal.</span></h2>
+          <p class="lead">Votre argent ne regarde que vous. Sur la plupart des blockchains, n'importe qui peut lire vos soldes et vos paiements, pour toujours. Avec Monero et Zcash protégé, OpenPGP Wallet vous permet d'y échapper.</p>
         </div>
         <div class="feature-visual">
           <div class="ledgers">
@@ -438,112 +437,65 @@
         <div class="card reveal" style="--d: 0.05s">
           <span class="card-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9 9h6l-6 6h6"/></svg></span>
           <h3>Zcash protégé</h3>
-          <p>Montant, expéditeur et destinataire chiffrés sur la blockchain (Ironwood). Vos ZEC transparents se protègent en un clic.</p>
+          <p>Entre deux adresses protégées, la blockchain ne montre ni le montant, ni l'expéditeur, ni le destinataire (Ironwood). Un bouton « Protéger » déplace vos ZEC transparents vers votre adresse protégée.</p>
         </div>
         <div class="card reveal" style="--d: 0.11s">
           <span class="card-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.2 8.3-8 9-4.8-.7-8-4.5-8-9V6z"/><path d="M9 12h6"/></svg></span>
           <h3>Monero</h3>
-          <p>Privé par défaut : chaque paiement se fond parmi d'autres, chaque réception arrive sur une adresse à usage unique.</p>
+          <p>Privé par défaut : chaque paiement se fond parmi d'autres, chaque réception arrive sur une adresse à usage unique.</p>
         </div>
         <div class="card reveal" style="--d: 0.17s">
           <span class="card-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/><path d="M3 3l18 18"/></svg></span>
           <h3>Aucun compte</h3>
-          <p>Ni e-mail, ni téléphone, ni pièce d'identité : rien à fournir pour utiliser l'app.</p>
+          <p>Ni e-mail, ni téléphone, ni pièce d'identité : rien à fournir pour utiliser l'app.</p>
         </div>
         <div class="card reveal" style="--d: 0.23s">
           <span class="card-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path d="M3 3l18 18"/></svg></span>
           <h3>Aucun traqueur</h3>
-          <p>Pas de mesure d'audience ni de télémétrie : l'app ne nous envoie rien, jamais.</p>
+          <p>Pas de mesure d'audience ni de télémétrie : l'app ne nous envoie rien, jamais.</p>
         </div>
         <div class="card reveal" style="--d: 0.29s">
           <span class="card-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg></span>
           <h3>Vos données restent chez vous</h3>
-          <p>Soldes, contacts, historiques et réglages sont stockés sur votre ordinateur, pas sur un serveur.</p>
+          <p>Soldes, contacts, historiques et réglages sont stockés sur votre ordinateur, pas sur un serveur. Ils n'y sont pas encore chiffrés : quelqu'un qui copie ces fichiers peut voir vos soldes et votre historique, pas toucher à vos fonds.</p>
         </div>
         <div class="card reveal" style="--d: 0.35s">
           <span class="card-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></span>
           <h3>Seulement des adresses publiques</h3>
-          <p>Pour lire vos soldes, l'app envoie aux réseaux vos adresses publiques, rien d'autre : jamais votre clé ni votre mot de passe.</p>
+          <p>Pour lire vos soldes, l'app envoie vos adresses publiques à des nœuds et des explorateurs, jamais votre clé ni votre mot de passe. Pour Monero et vos fonds Zcash protégés, elle n'envoie aucune adresse.</p>
         </div>
         <div class="card reveal" style="--d: 0.41s">
           <span class="card-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="8.5" r="2.5"/><path d="M1.5 20c0-3.2 1.4-5 3.5-5s3.5 1.8 3.5 5"/><circle cx="19" cy="8.5" r="2.5"/><path d="M15.5 20c0-3.2 1.4-5 3.5-5s3.5 1.8 3.5 5"/><path d="M12 3v18"/></svg></span>
           <h3>Profils séparés</h3>
-          <p>Une adresse différente par usage (personnel, épargne, pro) : rien ne les relie sur la blockchain tant que vous ne mélangez pas les fonds.</p>
+          <p>Des adresses différentes pour chaque usage (personnel, épargne, pro) : rien ne les relie sur la blockchain tant que vous ne mélangez pas les fonds.</p>
         </div>
         <div class="card reveal" style="--d: 0.47s">
           <span class="card-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span>
           <h3>Messages chiffrés</h3>
-          <p>OpenPGP de bout en bout, pour un ou plusieurs destinataires : personne d'autre ne peut les lire.</p>
+          <p>OpenPGP de bout en bout, pour un ou plusieurs destinataires : personne d'autre ne peut les lire.</p>
         </div>
       </div>
-      <p class="note privacy-note"><strong>À savoir :</strong> les nœuds publics que l'app interroge voient votre adresse IP, comme pour tout portefeuille. Un VPN sur votre ordinateur la masque.</p>
+      <p class="note privacy-note"><strong>À savoir :</strong> les nœuds et explorateurs publics que l'app interroge voient votre adresse IP et les adresses crypto que l'app consulte. Un VPN sur votre ordinateur masque la première, pas les secondes.</p>
     </div>
   </section>
 
-  <!-- ===== 08 — FROST ===== -->
-  <section class="feature frost-feature" id="sec-frost">
-    <div class="feature-inner">
-      <div class="feature-copy">
-        <span class="eyebrow"><span class="num">08</span> <span class="new">Nouveau</span> · FROST</span>
-        <h2>Pour le Zcash protégé, la signature aussi est divisée.</h2>
-        <p class="lead">La sauvegarde est déjà découpée en trois morceaux. Avec un compte FROST, chaque envoi est signé à plusieurs : votre ordinateur et un second appareil produisent chacun leur part de signature, sans jamais réunir la clé. Un virus sur l'ordinateur ne suffit plus pour déplacer les fonds de ce compte.</p>
-        <ul class="ticks">
-          <li><strong>La clé entière n'existe plus nulle part</strong>, ni sur l'ordinateur ni sur le second appareil, même au moment de signer.</li>
-          <li>Le second appareil vérifie lui-même le destinataire, le montant et les frais avant de signer. Avec l'application pour téléphone, prochaine étape, ce sera un écran de confiance sur l'appareil que vous avez déjà en poche.</li>
-          <li>Un protocole public, normalisé par l'IETF (RFC 9591), dont la <strong>Zcash Foundation</strong> développe une implémentation open source en Rust : nous la réutilisons plutôt que de réinventer la cryptographie.</li>
-          <li>Dans le portefeuille Windows depuis la v2.16, avec la restauration depuis la sauvegarde depuis la v2.18. Pour l'instant, le second appareil est l'outil de test pour ordinateur de frost-zec. Non audité : de petits montants seulement.</li>
-          <li>Solana, NEAR, Stellar et Bitcoin (adresses Taproot) pourraient suivre plus tard.</li>
-        </ul>
-        <div class="cta"><a class="btn btn-primary" href="frost.html">Découvrir FROST</a></div>
-      </div>
-      <div class="feature-visual">
-        <div class="panel">
-          <div class="panel-title">Signer un envoi avec FROST</div>
-          <div class="panel-label">Deux appareils sur trois signent ensemble</div>
-          <div class="keys">
-            <div class="key read reveal" style="--d: 0.1s">
-              <span class="key-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg></span>
-              <span><span class="key-name">Votre ordinateur</span><br><span class="key-where">Prépare l'envoi, signe sa part</span></span>
-              <span class="key-state">Part 1 ✓</span>
-            </div>
-            <div class="key read reveal" style="--d: 0.5s">
-              <span class="key-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></svg></span>
-              <span><span class="key-name">Votre téléphone</span><br><span class="key-where">Affiche l'envoi, validé d'un regard</span></span>
-              <span class="key-state">Part 2 ✓</span>
-            </div>
-            <div class="key idle reveal" style="--d: 0.9s">
-              <span class="key-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="9" width="10" height="13" rx="2"/><path d="M9 9V3h6v6M10.5 5.5h.01M13.5 5.5h.01"/></svg></span>
-              <span><span class="key-name">Secours</span><br><span class="key-where">Gardé à l'abri, en cas de perte</span></span>
-              <span class="key-state">Pas utile</span>
-            </div>
-          </div>
-          <div class="restored reveal" style="--d: 1.25s">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
-            <span>Signature valide<small>La clé entière n'a jamais existé, à aucun moment.</small></span>
-          </div>
-          <p class="frost-by" lang="en"><strong>FROST</strong> by the Zcash Foundation</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===== 09 — En pratique ===== -->
+  <!-- ===== 08 — En pratique ===== -->
   <section class="section" id="sec-how">
     <div class="section-inner">
       <div class="section-head center">
-        <span class="eyebrow"><span class="num">09</span> En pratique</span>
+        <span class="eyebrow"><span class="num">08</span> En pratique</span>
         <h2>Trois étapes, et c'est tout.</h2>
       </div>
       <div class="steps">
         <div class="step-card reveal" style="--d: 0.05s">
           <span class="step-num">1</span>
           <h3>Créez</h3>
-          <p>Choisissez un mot de passe. L'app génère votre portefeuille : toutes vos adresses sont prêtes, sur tous les réseaux.</p>
+          <p>Choisissez un mot de passe. L'app génère votre portefeuille : toutes vos adresses sont prêtes, sur tous les réseaux.</p>
         </div>
         <div class="step-card reveal" style="--d: 0.15s">
           <span class="step-num">2</span>
           <h3>Sauvegardez</h3>
-          <p>Branchez vos clés USB (ou choisissez des dossiers) : l'app y range les trois morceaux et vérifie qu'ils se relisent bien.</p>
+          <p>Branchez vos clés USB : l'app y range les trois morceaux, puis les relit pour vérifier. Des fichiers sont aussi possibles ; c'est alors à vous de les vérifier et de noter leurs mots de passe.</p>
         </div>
         <div class="step-card reveal" style="--d: 0.25s">
           <span class="step-num">3</span>
@@ -551,70 +503,72 @@
           <p>Recevez, envoyez, échangez, placez. Votre mot de passe valide chaque envoi, et Windows vous le fait confirmer.</p>
         </div>
       </div>
-      <p class="restore-line reveal" style="--d: 0.35s">Nouvel ordinateur ? <strong>Branchez deux de vos trois clés : tout revient</strong>, adresses comprises.</p>
+      <p class="restore-line reveal" style="--d: 0.35s">Nouvel ordinateur ? <strong>Branchez deux de vos trois clés : vos fonds reviennent</strong>, avec les mêmes adresses.</p>
       <div class="guide-cta reveal" style="--d: 0.45s"><a class="deep-link accent" href="guide.html">Voir le mode d'emploi, fonction par fonction →</a></div>
     </div>
   </section>
 
-  <!-- ===== 10 — Statut ===== -->
+  <!-- ===== 09 — Statut ===== -->
   <section class="status" id="sec-status">
     <div class="status-inner">
-      <span class="eyebrow"><span class="num">10</span> Où en est le projet</span>
+      <span class="eyebrow"><span class="num">09</span> Où en est le projet</span>
       <h2>Preuve de concept fonctionnelle. Pas encore prête pour de vrais fonds.</h2>
       <div class="roadmap">
-        <div class="step reveal" style="--d: 0.05s"><span class="step-badge done">✓</span><span>Cœur cryptographique (sauvegarde, chiffrement, signatures) : terminé</span></div>
-        <div class="step reveal" style="--d: 0.08s"><span class="step-badge done">✓</span><span>Code source publié sous licence MIT : <a href="https://github.com/OpenPGP-Wallet/openpgp-wallet" target="_blank" rel="noopener">sur GitHub</a>, ouvert à la relecture de tous</span></div>
-        <div class="step reveal" style="--d: 0.12s"><span class="step-badge doing">●</span><span>Application Windows complète (envois, échanges, staking, actions tokenisées, Ledger et Trezor, WalletConnect, Monero, Zcash protégé) : en finition</span></div>
-        <div class="step next reveal" style="--d: 0.19s"><span class="step-badge next">→</span><span><strong>Prochaine grande étape : l'application mobile</strong>, second appareil pour <a href="frost.html">FROST</a>. FROST est déjà dans le portefeuille depuis la v2.16 pour le Zcash protégé, avec pour l'instant un co-signataire de test sur ordinateur</span></div>
-        <div class="step reveal" style="--d: 0.26s"><span class="step-badge todo">○</span><span>Audit de sécurité indépendant et signature du logiciel : pas encore faits</span></div>
-        <div class="step reveal" style="--d: 0.33s"><span class="step-badge todo">○</span><span>Version publique recommandée pour de vrais fonds : après l'audit et la signature du logiciel</span></div>
+        <div class="step reveal" style="--d: 0.05s"><span class="step-badge done">✓</span><span>Cœur cryptographique (sauvegarde, chiffrement, signatures) : terminé</span></div>
+        <div class="step reveal" style="--d: 0.08s"><span class="step-badge done">✓</span><span>Code source publié sous licence MIT : <a href="https://github.com/OpenPGP-Wallet/openpgp-wallet" target="_blank" rel="noopener">sur GitHub</a>, ouvert à la relecture de tous</span></div>
+        <div class="step reveal" style="--d: 0.12s"><span class="step-badge doing">●</span><span>Application Windows complète (envois, échanges, staking, actions tokenisées, Ledger et Trezor, WalletConnect, Monero, Zcash protégé) : en finition. Il reste des essais à faire en conditions réelles, par exemple avec de vrais Ledger et Trezor et pour les transactions demandées par WalletConnect</span></div>
+        <div class="step next reveal" style="--d: 0.19s"><span class="step-badge next">→</span><span><strong>En cours : une sauvegarde pour les comptes Zcash partagés</strong>, où plusieurs personnes signent avec des clés post-quantiques. Le format est un <a href="https://github.com/OpenPGP-Wallet/zip48-backup" target="_blank" rel="noopener">brouillon public sur GitHub</a>, séparé du portefeuille, qui ne gère pas ces comptes</span></div>
+        <div class="step reveal" style="--d: 0.26s"><span class="step-badge todo">○</span><span>Audit de sécurité indépendant et signature du logiciel : pas encore faits</span></div>
+        <div class="step reveal" style="--d: 0.33s"><span class="step-badge todo">○</span><span>Version publique recommandée pour de vrais fonds : après l'audit et la signature du logiciel</span></div>
+        <div class="step reveal" style="--d: 0.4s"><span class="step-badge todo">○</span><span>Application mobile : prévue pour plus tard, pas commencée</span></div>
+        <div class="step reveal" style="--d: 0.47s"><span class="step-badge stop">!</span><span>FROST, la signature partagée pour le Zcash protégé : arrêté depuis la version 2.22.0, comme la Zcash Foundation le demande aux portefeuilles. Si vous avez un compte FROST, <a href="frost.html">transférez ses ZEC maintenant</a></span></div>
       </div>
     </div>
   </section>
 
-  <!-- ===== 11 — Questions fréquentes ===== -->
+  <!-- ===== 10 — Questions fréquentes ===== -->
   <section class="section" id="sec-faq">
     <div class="section-inner">
       <div class="section-head">
-        <span class="eyebrow"><span class="num">11</span> Questions fréquentes</span>
+        <span class="eyebrow"><span class="num">10</span> Questions fréquentes</span>
         <h2>Les vraies questions, des réponses claires.</h2>
       </div>
       <div class="faq">
         <details>
-          <summary>Et si je perds mon ordinateur ?</summary>
-          <p>Rien n'est perdu. Installez l'app sur un autre ordinateur et branchez deux de vos trois clés de sauvegarde : votre portefeuille revient à l'identique, et l'app vous montre vos adresses pour vérifier avant de confirmer.</p>
+          <summary>Et si je perds mon ordinateur ?</summary>
+          <p>Vos fonds ne sont pas perdus. Installez l'app sur un autre ordinateur et branchez deux de vos trois clés de sauvegarde : l'app reconstruit la clé de votre portefeuille et vous montre vos adresses Ethereum et Bitcoin, à vérifier avant de confirmer. Si vous aviez plusieurs profils, recréez-les dans le même ordre : ils retrouvent leurs adresses. Vos contacts, vos réglages, la clé qui ouvre vos messages chiffrés et un éventuel compte <a href="frost.html">FROST</a> ne sont pas dans la sauvegarde.</p>
         </details>
         <details>
-          <summary>Et si on me vole une clé USB ?</summary>
-          <p>Un seul morceau ne permet rien : il en faut deux pour reconstruire le portefeuille. Gardez les deux autres en sécurité. Par précaution, vous pouvez aussi transférer vos fonds vers un nouveau portefeuille.</p>
+          <summary>Et si on me vole une clé USB ?</summary>
+          <p>Un seul morceau ne permet rien : il en faut deux pour reconstruire le portefeuille. Gardez les deux autres en sécurité. Par précaution, vous pouvez aussi transférer vos fonds vers un nouveau portefeuille. Une exception : si vous aviez choisi de mettre les trois morceaux sur cette même clé, elle suffit à elle seule. Transférez alors vos fonds tout de suite.</p>
         </details>
         <details>
-          <summary>J'ai oublié mon mot de passe. C'est fini ?</summary>
-          <p>Non. Restaurez votre portefeuille avec deux de vos clés de sauvegarde et choisissez un nouveau mot de passe. Vos fonds ne sont perdus que si vous perdez à la fois votre mot de passe et deux de vos trois sauvegardes.</p>
+          <summary>J'ai oublié mon mot de passe. C'est fini ?</summary>
+          <p>Non. Restaurez votre portefeuille avec deux de vos clés de sauvegarde et choisissez un nouveau mot de passe. Vos fonds ne sont perdus que s'il vous reste moins de deux morceaux de sauvegarde et que vous avez aussi oublié le mot de passe ou perdu l'ordinateur (volé, en panne). Sur un autre ordinateur, le mot de passe seul ne suffit pas.</p>
         </details>
         <details>
-          <summary>Qui détient mes fonds ?</summary>
-          <p>Vous seul. L'app est « non-custodial » : pas de compte, pas de serveur, rien n'est conservé chez nous. Personne ne peut fermer votre portefeuille (seuls certains émetteurs de jetons, comme ceux de l'USDC ou des actions tokenisées, peuvent bloquer leurs propres jetons)… et personne ne peut le récupérer à votre place, d'où l'importance de vos sauvegardes.</p>
+          <summary>Qui détient mes fonds ?</summary>
+          <p>Vous seul, avec deux exceptions : pendant un échange entre deux réseaux, le service choisi les détient le temps de l'opération ; avec Lido ou Jito, le service détient les cryptos et vous, son jeton. L'app est « non-custodial » : pas de compte, pas de serveur, rien n'est conservé chez nous. Personne ne peut fermer votre portefeuille (seuls certains émetteurs de jetons, comme ceux de l'USDC ou des actions tokenisées, peuvent bloquer leurs propres jetons)… et personne ne peut le récupérer à votre place, d'où l'importance de vos sauvegardes.</p>
         </details>
         <details>
-          <summary>Combien ça coûte ?</summary>
-          <p>L'app est gratuite. Elle se rémunère seulement par une petite commission sur les échanges et le staking (de 0 à 1 % selon le service), toujours affichée avant que vous confirmiez. Les frais du réseau, payés aux blockchains, restent dus comme partout.</p>
+          <summary>Combien ça coûte ?</summary>
+          <p>L'app est gratuite. Elle se rémunère seulement par une petite commission sur les échanges et sur une partie du staking (de 0 à 1 % selon le service), toujours affichée avant que vous confirmiez. Les services d'échange prennent aussi leurs propres frais, déjà comptés dans le montant annoncé. Les frais du réseau, payés aux blockchains, restent dus comme partout.</p>
         </details>
         <details>
-          <summary>Les actions tokenisées, ce sont de vraies actions ?</summary>
-          <p>Ce sont des jetons émis par Backed Assets (xStocks) qui suivent le cours d'une action ou d'un fonds ; selon leur émetteur, ils sont adossés aux titres correspondants. Ils ne donnent pas de droit de vote. Ils sont interdits aux personnes des États-Unis et ne sont pas proposés au Royaume-Uni, au Canada ni en Australie.</p>
+          <summary>Les actions tokenisées, ce sont de vraies actions ?</summary>
+          <p>Non. Ce sont des jetons émis par Backed Assets (xStocks) qui suivent le cours d'une action ou d'un fonds ; selon leur émetteur, ils sont adossés aux titres correspondants. Ils ne donnent pas de droit de vote. Ils sont interdits aux personnes des États-Unis et ne sont pas proposés au Royaume-Uni, au Canada ni en Australie.</p>
         </details>
         <details>
-          <summary>C'est quoi, FROST, en deux mots ?</summary>
-          <p>Une façon de signer à plusieurs. Pour un compte ordinaire, votre clé est reconstituée un court instant sur l'ordinateur pour signer un envoi. Avec un compte FROST (Zcash protégé, depuis la v2.16), l'ordinateur et un second appareil signent chacun leur part et la clé entière n'existe jamais : pour voler les fonds, il faudrait pirater les deux appareils en même temps.</p>
+          <summary>Qu'est devenu FROST ?</summary>
+          <p>FROST permettait à deux appareils de signer ensemble un envoi de Zcash protégé. Il est arrêté : la première mise à niveau post-quantique prévue pour Zcash ne devrait pas permettre de dépenser des fonds détenus avec FROST, et la Zcash Foundation demande de les sortir maintenant. Depuis la version 2.22.0, le portefeuille ne crée plus de compte FROST avec de vrais ZEC. Si vous en avez un, <a href="frost.html">transférez ses ZEC maintenant</a>, avant de restaurer le portefeuille ou de changer d'ordinateur.</p>
         </details>
         <details>
-          <summary>Pourquoi seulement Windows ?</summary>
-          <p>Pour bien faire une plateforme avant d'en ouvrir d'autres. Une version mobile est en préparation : elle servira aussi de second appareil pour FROST.</p>
+          <summary>Pourquoi seulement Windows ?</summary>
+          <p>Pour bien faire une plateforme avant d'en ouvrir d'autres. Une version mobile est prévue pour plus tard ; elle n'est pas commencée.</p>
         </details>
         <details>
-          <summary>Puis-je l'utiliser dès maintenant ?</summary>
-          <p>Pas encore avec de vrais montants : le logiciel n'a pas été audité par un expert indépendant. La version publique viendra après cet audit et la signature du logiciel. Le code source, lui, est déjà public : chacun peut le relire <a href="https://github.com/OpenPGP-Wallet/openpgp-wallet" target="_blank" rel="noopener">sur GitHub</a>.</p>
+          <summary>Puis-je l'utiliser dès maintenant ?</summary>
+          <p>Pas encore avec de vrais montants : le logiciel n'a pas été audité par un expert indépendant, et il n'est pas signé. Les versions publiées sur GitHub servent à l'essayer. Celle que nous recommanderons pour de vrais fonds viendra après l'audit et la signature du logiciel. Le code source est public : chacun peut le relire <a href="https://github.com/OpenPGP-Wallet/openpgp-wallet" target="_blank" rel="noopener">sur GitHub</a>.</p>
         </details>
       </div>
     </div>
@@ -623,8 +577,8 @@
 
 <footer class="footer">
   <span class="brand" style="font-size: 17px;">OpenPGP Wallet</span>
-  <span>Projet en développement : preuve de concept, non auditée. N'y confiez pas de fonds importants. · <a href="guide.html">Mode d'emploi</a> · <a href="securite.html">Sécurité en détail</a> · <a href="frost.html">FROST</a> · <a href="https://github.com/OpenPGP-Wallet/openpgp-wallet" target="_blank" rel="noopener">Code source</a> · <a href="en.html" hreflang="en" lang="en">English</a></span>
-  <span class="footer-copy">© 2026 Khadim. Tous droits réservés.</span>
+  <span>Projet en développement : preuve de concept, non auditée. N'y mettez pas de fonds que vous ne pouvez pas vous permettre de perdre. · <a href="guide.html">Mode d'emploi</a> · <a href="securite.html">Sécurité en détail</a> · <a href="frost.html">FROST (arrêté)</a> · <a href="https://github.com/OpenPGP-Wallet/openpgp-wallet" target="_blank" rel="noopener">Code source</a> · <a href="en.html" hreflang="en" lang="en">English</a></span>
+  <span class="footer-copy">© 2026 Khadim. Code source du portefeuille sous licence MIT.</span>
 </footer>
 
 <script src="assets/site.js"></script>

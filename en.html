@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <script>try { if (localStorage.getItem("openpgp-site-theme") === "light") document.documentElement.dataset.theme = "light"; } catch (e) {}</script>
-<title>OpenPGP Wallet — your crypto and stocks, without a recovery phrase</title>
+<title>OpenPGP Wallet — your crypto and tokenized stocks, without a recovery phrase</title>
 <meta name="description" content="Non-custodial crypto wallet for Windows: 19 networks, tokenized stocks, swaps and staking, with no 12-word phrase to write down. A backup in three pieces, any two of which are enough. Project in development.">
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
@@ -30,7 +30,6 @@
     <a href="#sec-swap">Swaps</a>
     <a href="#sec-security">Security</a>
     <a href="#sec-privacy">Privacy</a>
-    <a href="#sec-frost" class="nav-frost">FROST</a>
     <a href="#sec-status">Project</a>
     <a href="#sec-faq">FAQ</a>
   </nav>
@@ -42,7 +41,6 @@
     </button>
     <a class="lang-switch" href="index.html" hreflang="fr" lang="fr" aria-label="Version française">FR</a>
     <a class="guide-link" href="how-it-works.html">How it works</a>
-    <a class="frost-link" href="frost-en.html">FROST</a>
   </div>
 </header>
 
@@ -54,7 +52,6 @@
   <a class="dot" href="#sec-swap" title="Swaps" aria-label="Swaps"></a>
   <a class="dot" href="#sec-security" title="Security" aria-label="Security"></a>
   <a class="dot" href="#sec-privacy" title="Privacy" aria-label="Privacy"></a>
-  <a class="dot" href="#sec-frost" title="FROST, shared signing" aria-label="FROST, shared signing"></a>
   <a class="dot" href="#sec-how" title="In practice" aria-label="In practice"></a>
   <a class="dot" href="#sec-status" title="Project status" aria-label="Project status"></a>
   <a class="dot" href="#sec-faq" title="FAQ" aria-label="FAQ"></a>
@@ -71,7 +68,7 @@
         <h1>Never again copy <span class="strike">12 words</span> onto a scrap of paper.</h1>
         <div class="pgp">
           <div class="pgp-armor" aria-hidden="true">-----BEGIN PGP MESSAGE-----</div>
-          <p id="hero-decrypt-text" class="pgp-text">Your crypto and your tokenized stocks in one app. One password to open it, a backup in three pieces so you never lose anything, and no one but you holds your funds.</p>
+          <p id="hero-decrypt-text" class="pgp-text">Your crypto and your tokenized stocks in one app. One password to open it, a backup in three pieces, any two of which are enough, and no one but you holds your funds.</p>
           <div class="pgp-armor" aria-hidden="true">-----END PGP MESSAGE-----</div>
         </div>
         <div class="cta">
@@ -97,9 +94,9 @@
             <circle cx="100" cy="128" r="3" fill="#7c93ff" opacity="0.8"/>
           </svg>
         </div>
-        <div class="lock-status" id="lock-status" role="status" data-locked="Vault locked · OpenPGP-encrypted" data-open="Unlocked by your password">
+        <div class="lock-status" id="lock-status" role="status" data-locked="Vault locked · encrypted on your PC" data-open="Unlocked by your password">
           <span class="led" aria-hidden="true"></span>
-          <span id="lock-status-text">Vault locked · OpenPGP-encrypted</span>
+          <span id="lock-status-text">Vault locked · encrypted on your PC</span>
         </div>
       </div>
     </div>
@@ -112,10 +109,10 @@
   <!-- ===== Chiffres clés ===== -->
   <section class="strip" id="strip" aria-label="At a glance">
     <div class="strip-inner">
-      <div class="stat"><div class="stat-k">0</div><div class="stat-l">words to write down, see or retype</div></div>
-      <div class="stat"><div class="stat-k">2 of 3</div><div class="stat-l">backup pieces are enough to recover everything</div></div>
+      <div class="stat"><div class="stat-k">0</div><div class="stat-l">recovery words to write down, see or retype</div></div>
+      <div class="stat"><div class="stat-k">2 of 3</div><div class="stat-l">backup pieces are enough to recover your funds</div></div>
       <div class="stat"><div class="stat-k">19</div><div class="stat-l">networks: Bitcoin, Ethereum, Solana…</div></div>
-      <div class="stat"><div class="stat-k">19</div><div class="stat-l">tokenized stocks: Apple, NVIDIA, Tesla…</div></div>
+      <div class="stat"><div class="stat-k">19</div><div class="stat-l">tokenized stocks and funds: Apple, NVIDIA, Tesla…</div></div>
     </div>
   </section>
 
@@ -131,7 +128,7 @@
         <div class="problem reveal" style="--d: 0.05s">
           <span class="problem-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/><path d="M10 11v5M14 11v5"/></svg></span>
           <h3>You lose it</h3>
-          <p>A move, a fire, a sheet thrown away by mistake: your funds are gone forever. No one can recover them for you.</p>
+          <p>A move, a fire, a sheet thrown away by mistake: if your phone or computer then fails, your funds are gone forever. No one can recover them for you.</p>
         </div>
         <div class="problem reveal" style="--d: 0.15s">
           <span class="problem-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></span>
@@ -141,12 +138,12 @@
         <div class="problem reveal" style="--d: 0.25s">
           <span class="problem-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"/></svg></span>
           <h3>You retype it</h3>
-          <p>On a fake site or an infected computer, typing it is enough to hand it to thieves. It's the most common scam.</p>
+          <p>On a fake site or an infected computer, typing it is enough to hand it to thieves. It's a very common scam.</p>
         </div>
       </div>
       <div class="answer reveal" style="--d: 0.35s">
         <span class="answer-icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.2 8.3-8 9-4.8-.7-8-4.5-8-9V6z"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/></svg></span>
-        <p>With OpenPGP Wallet, that phrase doesn't exist. <span>You never see it, never write it down, never type it: there's nothing to lose and nothing to steal.</span></p>
+        <p>With OpenPGP Wallet, that phrase doesn't exist. <span>You never see it, never write it down, never type it: no one can steal it from you.</span></p>
       </div>
     </div>
   </section>
@@ -157,10 +154,10 @@
       <div class="feature-copy">
         <span class="eyebrow"><span class="num">02</span> The backup</span>
         <h2>Three pieces. Any two are enough. One alone is useless.</h2>
-        <p class="lead">When you create your wallet, the app splits its key into three pieces, like a treasure map torn in three. Any two pieces rebuild everything; a single piece reveals nothing, even to an expert.</p>
+        <p class="lead">When you create your wallet, the app splits its key into three pieces, like a treasure map torn in three. Any two pieces rebuild it; a single piece reveals nothing, even to an expert.</p>
         <ul class="ticks">
           <li><strong>Keep them on USB drives</strong>: one at home, one with a friend, one at the office. Lose one, no harm done.</li>
-          <li>Each piece is sealed in the <strong>OpenPGP</strong> format, the standard that has encrypted e-mail for over 30 years: the slightest damage is detected.</li>
+          <li>Each piece is sealed in the <strong>OpenPGP</strong> format, an e-mail encryption standard that grew out of PGP (1991): the slightest change is detected.</li>
           <li>Several wallets can share the same USB drives, each stored under its own name.</li>
           <li>The app checks your backup drives whenever you like, and reminds you once a year.</li>
         </ul>
@@ -201,27 +198,27 @@
       <div class="section-head">
         <span class="eyebrow"><span class="num">03</span> Every day</span>
         <h2>Everything you need, in one place.</h2>
-        <p class="lead">One app and one backup for all your digital assets, with no account to open anywhere.</p>
+        <p class="lead">One app and one backup for your crypto and your tokenized stocks, with no account to open anywhere.</p>
       </div>
       <div class="cards">
         <div class="card wide reveal" style="--d: 0.05s">
           <span class="card-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></span>
           <h3>19 networks, one backup</h3>
-          <p>Bitcoin, Ethereum, Solana, BNB Chain, Arbitrum, Base, Polygon, Avalanche, Zcash, Monero, Dogecoin, Tron, XRP, Stellar, NEAR, Cardano, Stacks, Bittensor and Tezos, with their tokens (USDC, USDT, LINK…). You can even add an Ethereum-compatible network yourself.</p>
+          <p>Bitcoin, Ethereum, Solana, BNB Chain, Arbitrum, Base, Polygon, Avalanche, Zcash, Monero, Dogecoin, Tron, XRP, Stellar, NEAR, Cardano, Stacks, Bittensor and Tezos, plus a selection of tokens (USDC, USDT, LINK…) on Ethereum, Arbitrum, Base, BNB Chain, Solana and Tron. You can even add an Ethereum-compatible network yourself.</p>
           <div class="logos" aria-hidden="true">
             <img src="assets/btc.webp" alt=""><img src="assets/eth.svg" alt=""><img src="assets/sol-mark.png" alt=""><img src="assets/bnb.png" alt=""><img src="assets/arb.jpg" alt=""><span class="logo-base"><svg viewBox="0 0 111 111"><path fill="#0052FF" d="M54.921 110.034C85.359 110.034 110.034 85.402 110.034 55.017C110.034 24.6319 85.359 0 54.921 0C26.0432 0 2.35281 22.1714 0 50.3923H72.8467V59.6416H3.9565e-07C2.35281 87.8625 26.0432 110.034 54.921 110.034Z"/></svg></span><img src="assets/pol.png" alt=""><img src="assets/avax.png" alt=""><img src="assets/zec.png" alt=""><img src="assets/xmr.png" alt=""><img src="assets/doge.png" alt=""><img src="assets/trx.png" alt=""><img src="assets/xrp.svg" alt=""><img src="assets/xlm.jpg" alt=""><img src="assets/near.jpg" alt=""><img src="assets/ada.png" alt=""><img src="assets/stx.png" alt=""><img src="assets/tao.jpg" alt=""><img src="assets/xtz.png" alt="">
           </div>
         </div>
         <div class="card reveal" style="--d: 0.12s">
           <span class="card-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4L3 8l4 4"/><path d="M3 8h13a4 4 0 0 1 4 4"/><path d="M17 20l4-4-4-4"/><path d="M21 16H8a4 4 0 0 1-4-4"/></svg></span>
-          <h3>Swap without an exchange</h3>
-          <p>Go from Bitcoin to Ethereum, or from SOL to USDC, without opening an account or handing your funds to anyone.</p>
+          <h3>Swap without an account</h3>
+          <p>Go from Bitcoin to Ethereum, or from SOL to USDC, without opening an account on an exchange.</p>
           <a class="more" href="#sec-swap">See how →</a>
         </div>
         <div class="card reveal" style="--d: 0.19s">
           <span class="card-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V11"/><path d="M12 11c0-4 3-7 8-7 0 5-3 8-8 7z"/><path d="M12 14c0-3-2.5-5.5-7-5.5 0 4 2.5 6.5 7 5.5z"/></svg></span>
           <h3>Earn a yield</h3>
-          <p>Stake your SOL, ETH or ADA to earn an annual yield shown upfront. They stay in your name, not on a platform.</p>
+          <p>Stake your SOL, ETH or ADA to earn an estimated annual yield, shown upfront. You keep the keys. Depending on the option, your coins are delegated from your wallet (SOL, ADA) or swapped for a token from Lido (ETH) or Jito (SOL).</p>
         </div>
         <div class="card reveal" style="--d: 0.26s">
           <span class="card-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-5 3 3 5-7"/></svg></span>
@@ -231,13 +228,13 @@
         <div class="card reveal" style="--d: 0.33s">
           <span class="card-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3l18 18"/><path d="M10.6 5.1A10.9 10.9 0 0 1 12 5c6.5 0 10 7 10 7a17.6 17.6 0 0 1-3.2 4.2M6.6 6.6C3.9 8.4 2 12 2 12s3.5 7 10 7a10 10 0 0 0 5.4-1.6"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg></span>
           <h3>Privacy</h3>
-          <p>Shielded Zcash and Monero for payments whose amounts and recipients stay invisible, and encrypted messages only your recipients can read.</p>
+          <p>Monero, and Zcash between shielded addresses, for payments whose amounts and recipients stay invisible, and encrypted messages only your recipients can read.</p>
           <a class="more" href="#sec-privacy">See all →</a>
         </div>
         <div class="card reveal" style="--d: 0.4s">
           <span class="card-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="15" height="10" rx="2"/><path d="M18 10h3v4h-3M7 12h5"/></svg></span>
           <h3>Your Ledger or Trezor</h3>
-          <p>Plug in your hardware wallet: it signs, the app displays. The right move for large amounts.</p>
+          <p>Plug in your hardware wallet (Ledger, or Trezor Model T, Safe 3 or Safe 5): it signs, the app displays. For Bitcoin, Solana, Ethereum and compatible networks (the main coin, not tokens). Tested with the official emulators, not with real devices yet.</p>
         </div>
         <div class="card reveal" style="--d: 0.47s">
           <span class="card-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg></span>
@@ -259,13 +256,13 @@
           <li><strong>19 stocks and funds</strong>: Apple, NVIDIA, Microsoft, Alphabet, Amazon, Meta, Tesla, S&amp;P 500, Nasdaq 100…</li>
           <li>A separate tab, so they don't mix with your crypto, sorted by market cap.</li>
           <li>Live prices, daily change and a one-year chart.</li>
-          <li><strong>No app fee when buying</strong>; selling and sending in a few clicks.</li>
+          <li><strong>No app fee when buying</strong>; 0.80% when selling. You can also sell and send from the app.</li>
         </ul>
-        <p class="note"><strong>Good to know:</strong> issued by Backed Assets (xStocks), with no voting rights. Not for US persons, not offered in the UK, Canada or Australia. The price can drift from the stock market's when it is closed.</p>
+        <p class="note"><strong>Good to know:</strong> issued by Backed Assets (xStocks), with no voting rights. Not for US persons, not offered in the UK, Canada or Australia. The price can drift from the stock market's, especially when it is closed, and the issuer can pause transfers.</p>
       </div>
       <div class="feature-visual">
         <div class="panel list">
-          <div class="panel-bar"><strong>My stocks</strong><span>Real prices · 7 days</span></div>
+          <div class="panel-bar"><strong>My stocks</strong><span>Example · 7 days</span></div>
           <div class="rows">
             <div class="stock-row reveal" style="--d: 0.1s">
               <img class="stock-logo" src="assets/xstocks/aaplx.png" alt="">
@@ -303,11 +300,12 @@
       <div class="feature-copy">
         <span class="eyebrow"><span class="num">05</span> Swaps</span>
         <h2>Switch crypto without opening an account anywhere.</h2>
-        <p class="lead">The app queries several decentralized swap services and offers you the best price. Your funds leave your wallet and come back to it: no platform holds them in between.</p>
+        <p class="lead">The app connects you to several swap services. When more than one fits, it recommends one, in a preset order and not by current price: you can pick another and compare. Between two networks, the service holds your funds while the swap runs, then sends the new crypto to your address.</p>
         <ul class="ticks">
-          <li>THORChain, Maya, Jupiter, CoW Protocol, LI.FI, NEAR Intents, Chainflip and MoonPay Trade.</li>
-          <li><strong>Every transaction is checked before it is signed</strong>: the app makes sure what leaves and what comes back match the quote.</li>
-          <li>App fees from 0 to 1% depending on the service, always shown before you confirm.</li>
+          <li>THORChain, Maya, Jupiter, CoW Protocol, LI.FI, SwapKit (NEAR Intents and Chainflip) and MoonPay Trade.</li>
+          <li><strong>Every transaction is checked before it is signed</strong>: the app checks what leaves your wallet. When it can't check the arrival (some swaps between two networks), the confirmation window tells you.</li>
+          <li>App fees from 0 to 1% depending on the service, always shown before you confirm. The service also takes its own, already counted in the amount shown.</li>
+          <li>Before you confirm, you see the expected amount and, when the price is known, the difference from the market price, fees included.</li>
         </ul>
       </div>
       <div class="feature-visual">
@@ -326,9 +324,9 @@
             </div>
           </div>
           <div class="quotes">
-            <div class="quote best reveal" style="--d: 0.3s"><b>THORChain<span class="q-best">BEST PRICE</span></b><span class="q-out">0.3021 ETH</span></div>
-            <div class="quote reveal" style="--d: 0.45s"><b>NEAR Intents</b><span class="q-out">0.3012 ETH</span></div>
-            <div class="quote reveal" style="--d: 0.6s"><b>Chainflip</b><span class="q-out">0.3009 ETH</span></div>
+            <div class="quote best reveal" style="--d: 0.3s"><b>THORChain<span class="q-best">SELECTED</span></b><span class="q-out">0.3021 ETH</span></div>
+            <div class="quote reveal" style="--d: 0.45s"><b>LI.FI</b><span class="q-other">other option</span></div>
+            <div class="quote reveal" style="--d: 0.6s"><b>Maya</b><span class="q-other">other option</span></div>
           </div>
           <div class="verified reveal" style="--d: 1.4s">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.2 8.3-8 9-4.8-.7-8-4.5-8-9V6z"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/></svg>
@@ -346,23 +344,25 @@
         <div class="feature-copy">
           <span class="eyebrow"><span class="num">06</span> Security</span>
           <h2>Protections you can see, not just promises.</h2>
-          <p class="lead">Each one answers a real scam or attack, already seen on other wallets. The most important one: before every send, it's Windows that shows you the recipient and the amount, not a page that could be tampered with.</p>
+          <p class="lead">Each one answers a real risk: a scam, a theft or a mistake. The most important one: before every send, it's Windows that shows you the recipient and the amount, not a page that could be tampered with.</p>
         </div>
         <div class="feature-visual" style="flex-direction: column; align-items: center;">
-          <div class="dialog" role="img" aria-label="Windows confirmation dialog: Bitcoin network, recipient, amount 0.004 BTC, fee about 0.13 dollars, OK and Cancel buttons">
-            <div class="dialog-bar"><span>OpenPGP Wallet</span><span aria-hidden="true">✕</span></div>
+          <div class="dialog" role="img" aria-label="Windows confirmation dialog: Bitcoin network, profile, full address of the recipient, amount 0.004 BTC, fee in BTC, OK and Cancel buttons">
+            <div class="dialog-bar"><span>Confirm the transfer</span><span aria-hidden="true">✕</span></div>
             <div class="dialog-body">
-              <div class="dialog-title">Confirm transfer</div>
               <div class="dialog-lines">
                 Network: Bitcoin — real funds<br>
-                Recipient: bc1q…w4x9<br>
+                From profile: Savings<br>
+                Recipient: bc1qw508d6qejxtdg4y5r3zarvary0c5xw7kv8f3t4<br>
                 Amount: 0.004 BTC<br>
-                Fee: ≈ $0.13
+                Fee: 0.00000212 BTC<br>
+                <br>
+                Confirm this transfer? It is irreversible.
               </div>
             </div>
             <div class="dialog-actions"><span class="ok">OK</span><span>Cancel</span></div>
           </div>
-          <p class="dialog-caption">A real Windows dialog: even a hacked display can't fake it.</p>
+          <p class="dialog-caption">A real Windows dialog: even if the app's interface is hacked, it can neither fake it nor skip it.</p>
         </div>
       </div>
 
@@ -373,11 +373,11 @@
         </div>
         <div class="shield reveal" style="--d: 0.1s">
           <span class="shield-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg></span>
-          <div><h3>Trap addresses spotted</h3><p>An address one character away from a contact's? The app warns you before sending ("address poisoning").</p></div>
+          <div><h3>Lookalike addresses flagged</h3><p>An address that copies the beginning and end of a contact's ("address poisoning"), or differs from it by only one or two characters? The app warns you before sending.</p></div>
         </div>
         <div class="shield reveal" style="--d: 0.15s">
           <span class="shield-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="19" r="2"/><circle cx="18" cy="5" r="2"/><path d="M8 19h8a3 3 0 0 0 0-6H8a3 3 0 0 1 0-6h8"/></svg></span>
-          <div><h3>Wrong network flagged</h3><p>Pasting an address from another network is flagged before sending, not after the loss, with the right network to pick.</p></div>
+          <div><h3>Wrong network flagged</h3><p>An address from another network, such as a Bitcoin address in an ETH send, is flagged before sending, not after the loss. Ethereum and compatible networks share the same addresses: between them, check the network yourself.</p></div>
         </div>
         <div class="shield reveal" style="--d: 0.2s">
           <span class="shield-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 11c0 3.5-1 6.5-3 9M8 6.5A6 6 0 0 1 18 11c0 2-.2 4-.7 5.8M5 9.5A8 8 0 0 0 4 13M12 15c-.3 2-1 4-2 5.5M15 19.5c.5-1.3.8-2.7 1-4.2"/><path d="M9 11a3 3 0 0 1 6 0"/></svg></span>
@@ -389,7 +389,7 @@
         </div>
         <div class="shield reveal" style="--d: 0.3s">
           <span class="shield-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M2 2l20 20"/></svg></span>
-          <div><h3>Nothing on our side</h3><p>No account, no server: your key never leaves your computer, and no one can lock you out.</p></div>
+          <div><h3>Nothing on our side</h3><p>No account, no server: your key is never sent anywhere, and no one can lock you out.</p></div>
         </div>
       </div>
 
@@ -397,10 +397,9 @@
         <span class="honest-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg></span>
         <div>
           <h3>What no software can guarantee</h3>
-          <p>If malware already controls your computer while you use it, it can spy on what you do. That's true of every software wallet. Today, the answer is a Ledger or a Trezor: the key never leaves the device, and you check on its own screen. For shielded Zcash, this project also offers <strong>FROST</strong>: a signature shared between your computer and a second device, so an infected computer can no longer send anything on its own. It has been in the wallet since v2.16; the phone app that will serve as the second device is the next step.</p>
+          <p>If malware already controls your computer while you use it, it can steal your password, and then your funds. That's true of every software wallet. The answer is a Ledger or a Trezor: the key never leaves the device, and you check the address and the amount on its own screen. The app supports them for Bitcoin, Solana, Ethereum and compatible networks, but not for tokens or for any other network, including Zcash.</p>
         </div>
         <div class="honest-links">
-          <a class="deep-link accent" href="#sec-frost">Discover FROST →</a>
           <a class="deep-link" href="security.html">Security in detail →</a>
         </div>
       </div>
@@ -414,7 +413,7 @@
         <div class="feature-copy">
           <span class="eyebrow"><span class="num">07</span> Privacy</span>
           <h2 class="privacy-title">Privacy is <span class="privacy-word">normal.</span></h2>
-          <p class="lead">Your money is your business. On most blockchains, anyone can read your balances and payments, forever. OpenPGP Wallet gives you the tools to change that.</p>
+          <p class="lead">Your money is your business. On most blockchains, anyone can read your balances and payments, forever. With Monero and shielded Zcash, OpenPGP Wallet lets you avoid that.</p>
         </div>
         <div class="feature-visual">
           <div class="ledgers">
@@ -438,7 +437,7 @@
         <div class="card reveal" style="--d: 0.05s">
           <span class="card-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9 9h6l-6 6h6"/></svg></span>
           <h3>Shielded Zcash</h3>
-          <p>Amount, sender and recipient encrypted on the blockchain (Ironwood). Shield your transparent ZEC in one click.</p>
+          <p>Between two shielded addresses, the blockchain shows neither the amount, nor the sender, nor the recipient (Ironwood). A "Shield" button moves your transparent ZEC to your shielded address.</p>
         </div>
         <div class="card reveal" style="--d: 0.11s">
           <span class="card-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.2 8.3-8 9-4.8-.7-8-4.5-8-9V6z"/><path d="M9 12h6"/></svg></span>
@@ -458,12 +457,12 @@
         <div class="card reveal" style="--d: 0.29s">
           <span class="card-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg></span>
           <h3>Your data stays with you</h3>
-          <p>Balances, contacts, history and settings are stored on your computer, not on a server.</p>
+          <p>Balances, contacts, history and settings are stored on your computer, not on a server. They are not encrypted there yet: someone who copies these files can see your balances and history, not touch your funds.</p>
         </div>
         <div class="card reveal" style="--d: 0.35s">
           <span class="card-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></span>
           <h3>Only public addresses</h3>
-          <p>To read your balances, the app sends your public addresses to the networks, nothing else: never your key or your password.</p>
+          <p>To read your balances, the app sends your public addresses to nodes and explorers, never your key or your password. For Monero and your shielded Zcash, it sends no address at all.</p>
         </div>
         <div class="card reveal" style="--d: 0.41s">
           <span class="card-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="8.5" r="2.5"/><path d="M1.5 20c0-3.2 1.4-5 3.5-5s3.5 1.8 3.5 5"/><circle cx="19" cy="8.5" r="2.5"/><path d="M15.5 20c0-3.2 1.4-5 3.5-5s3.5 1.8 3.5 5"/><path d="M12 3v18"/></svg></span>
@@ -476,62 +475,15 @@
           <p>End-to-end OpenPGP, for one or several recipients: no one else can read them.</p>
         </div>
       </div>
-      <p class="note privacy-note"><strong>Good to know:</strong> the public nodes the app queries see your IP address, as with any wallet. A VPN on your computer hides it.</p>
+      <p class="note privacy-note"><strong>Good to know:</strong> the public nodes and explorers the app queries see your IP address and the crypto addresses it looks up. A VPN on your computer hides the first, not the second.</p>
     </div>
   </section>
 
-  <!-- ===== 08 — FROST ===== -->
-  <section class="feature frost-feature" id="sec-frost">
-    <div class="feature-inner">
-      <div class="feature-copy">
-        <span class="eyebrow"><span class="num">08</span> <span class="new">New</span> · FROST</span>
-        <h2>For shielded Zcash, the signature is split too.</h2>
-        <p class="lead">The backup is already split into three pieces. With a FROST account, every send is signed jointly: your computer and a second device each produce their share of the signature, without ever bringing the key together. Malware on the computer is no longer enough to move that account's funds.</p>
-        <ul class="ticks">
-          <li><strong>The whole key no longer exists anywhere</strong>, neither on the computer nor on the second device, not even while signing.</li>
-          <li>The second device checks the recipient, the amount and the fee itself before signing. With the phone app, the next step, that becomes a trusted screen on the device already in your pocket.</li>
-          <li>A public protocol, standardized by the IETF (RFC 9591), with an open-source Rust implementation developed by the <strong>Zcash Foundation</strong>: we reuse it rather than reinvent cryptography.</li>
-          <li>In the Windows wallet since v2.16, with recovery from the backup since v2.18. For now the second device is the desktop test tool of frost-zec. Not audited: small amounts only.</li>
-          <li>Solana, NEAR, Stellar and Bitcoin (Taproot addresses) could follow later.</li>
-        </ul>
-        <div class="cta"><a class="btn btn-primary" href="frost-en.html">Discover FROST</a></div>
-      </div>
-      <div class="feature-visual">
-        <div class="panel">
-          <div class="panel-title">Signing a send with FROST</div>
-          <div class="panel-label">Two devices out of three sign together</div>
-          <div class="keys">
-            <div class="key read reveal" style="--d: 0.1s">
-              <span class="key-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg></span>
-              <span><span class="key-name">Your computer</span><br><span class="key-where">Prepares the send, signs its share</span></span>
-              <span class="key-state">Share 1 ✓</span>
-            </div>
-            <div class="key read reveal" style="--d: 0.5s">
-              <span class="key-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></svg></span>
-              <span><span class="key-name">Your phone</span><br><span class="key-where">Shows the send, approved at a glance</span></span>
-              <span class="key-state">Share 2 ✓</span>
-            </div>
-            <div class="key idle reveal" style="--d: 0.9s">
-              <span class="key-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="9" width="10" height="13" rx="2"/><path d="M9 9V3h6v6M10.5 5.5h.01M13.5 5.5h.01"/></svg></span>
-              <span><span class="key-name">Backup</span><br><span class="key-where">Kept safe, in case of loss</span></span>
-              <span class="key-state">Not needed</span>
-            </div>
-          </div>
-          <div class="restored reveal" style="--d: 1.25s">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
-            <span>Valid signature<small>The whole key never existed, at any moment.</small></span>
-          </div>
-          <p class="frost-by" lang="en"><strong>FROST</strong> by the Zcash Foundation</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===== 09 — En pratique ===== -->
+  <!-- ===== 08 — En pratique ===== -->
   <section class="section" id="sec-how">
     <div class="section-inner">
       <div class="section-head center">
-        <span class="eyebrow"><span class="num">09</span> In practice</span>
+        <span class="eyebrow"><span class="num">08</span> In practice</span>
         <h2>Three steps, and that's it.</h2>
       </div>
       <div class="steps">
@@ -543,7 +495,7 @@
         <div class="step-card reveal" style="--d: 0.15s">
           <span class="step-num">2</span>
           <h3>Back up</h3>
-          <p>Plug in your USB drives (or pick folders): the app stores the three pieces there and checks they read back correctly.</p>
+          <p>Plug in your USB drives: the app stores the three pieces there, then reads them back to check. Files are possible too; it is then up to you to check them and to write down their passwords.</p>
         </div>
         <div class="step-card reveal" style="--d: 0.25s">
           <span class="step-num">3</span>
@@ -551,70 +503,72 @@
           <p>Receive, send, swap, stake. Your password approves every send, and Windows makes you confirm it.</p>
         </div>
       </div>
-      <p class="restore-line reveal" style="--d: 0.35s">New computer? <strong>Plug in two of your three drives: everything comes back</strong>, addresses included.</p>
+      <p class="restore-line reveal" style="--d: 0.35s">New computer? <strong>Plug in two of your three drives: your funds come back</strong>, with the same addresses.</p>
       <div class="guide-cta reveal" style="--d: 0.45s"><a class="deep-link accent" href="how-it-works.html">See how each feature works, step by step →</a></div>
     </div>
   </section>
 
-  <!-- ===== 10 — Statut ===== -->
+  <!-- ===== 09 — Statut ===== -->
   <section class="status" id="sec-status">
     <div class="status-inner">
-      <span class="eyebrow"><span class="num">10</span> Project status</span>
+      <span class="eyebrow"><span class="num">09</span> Project status</span>
       <h2>Working proof of concept. Not ready for real funds yet.</h2>
       <div class="roadmap">
         <div class="step reveal" style="--d: 0.05s"><span class="step-badge done">✓</span><span>Cryptographic core (backup, encryption, signatures): done</span></div>
         <div class="step reveal" style="--d: 0.08s"><span class="step-badge done">✓</span><span>Source code published under the MIT license: <a href="https://github.com/OpenPGP-Wallet/openpgp-wallet" target="_blank" rel="noopener">on GitHub</a>, open for anyone to review</span></div>
-        <div class="step reveal" style="--d: 0.12s"><span class="step-badge doing">●</span><span>Complete Windows app (sends, swaps, staking, tokenized stocks, Ledger and Trezor, WalletConnect, Monero, shielded Zcash): being polished</span></div>
-        <div class="step next reveal" style="--d: 0.19s"><span class="step-badge next">→</span><span><strong>Next big step: the mobile app</strong>, the second device for <a href="frost-en.html">FROST</a>. FROST has been in the wallet since v2.16 for shielded Zcash, for now with a desktop test co-signer</span></div>
+        <div class="step reveal" style="--d: 0.12s"><span class="step-badge doing">●</span><span>Complete Windows app (sends, swaps, staking, tokenized stocks, Ledger and Trezor, WalletConnect, Monero, shielded Zcash): being polished. Some real-world tests are still to be done, for example with real Ledger and Trezor devices and for transactions requested through WalletConnect</span></div>
+        <div class="step next reveal" style="--d: 0.19s"><span class="step-badge next">→</span><span><strong>In the works: a backup for shared Zcash accounts</strong>, where several people sign with post-quantum keys. The format is a <a href="https://github.com/OpenPGP-Wallet/zip48-backup" target="_blank" rel="noopener">public draft on GitHub</a>, separate from the wallet, which doesn't support these accounts</span></div>
         <div class="step reveal" style="--d: 0.26s"><span class="step-badge todo">○</span><span>Independent security audit and code signing: not done yet</span></div>
         <div class="step reveal" style="--d: 0.33s"><span class="step-badge todo">○</span><span>Public release recommended for real funds: once the audit and code signing are done</span></div>
+        <div class="step reveal" style="--d: 0.4s"><span class="step-badge todo">○</span><span>Mobile app: planned for later, not started</span></div>
+        <div class="step reveal" style="--d: 0.47s"><span class="step-badge stop">!</span><span>FROST, shared signing for shielded Zcash: retired since version 2.22.0, as the Zcash Foundation asks wallets to do. If you have a FROST account, <a href="frost-en.html">move its ZEC now</a></span></div>
       </div>
     </div>
   </section>
 
-  <!-- ===== 11 — Questions fréquentes ===== -->
+  <!-- ===== 10 — Questions fréquentes ===== -->
   <section class="section" id="sec-faq">
     <div class="section-inner">
       <div class="section-head">
-        <span class="eyebrow"><span class="num">11</span> FAQ</span>
+        <span class="eyebrow"><span class="num">10</span> FAQ</span>
         <h2>Real questions, clear answers.</h2>
       </div>
       <div class="faq">
         <details>
           <summary>What if I lose my computer?</summary>
-          <p>Nothing is lost. Install the app on another computer and plug in two of your three backup drives: your wallet comes back exactly as it was, and the app shows you your addresses to check before you confirm.</p>
+          <p>Your funds are not lost. Install the app on another computer and plug in two of your three backup drives: the app rebuilds your wallet's key and shows you your Ethereum and Bitcoin addresses, to check before you confirm. If you had several profiles, create them again in the same order: they get their addresses back. Your contacts, your settings, the key that opens your encrypted messages and any <a href="frost-en.html">FROST</a> account are not in the backup.</p>
         </details>
         <details>
           <summary>What if someone steals a USB drive?</summary>
-          <p>A single piece can't do anything: it takes two to rebuild the wallet. Keep the other two safe. As a precaution, you can also move your funds to a new wallet.</p>
+          <p>A single piece can't do anything: it takes two to rebuild the wallet. Keep the other two safe. As a precaution, you can also move your funds to a new wallet. One exception: if you had chosen to put all three pieces on that one drive, it is enough on its own. In that case, move your funds right away.</p>
         </details>
         <details>
           <summary>I forgot my password. Is it over?</summary>
-          <p>No. Restore your wallet with two of your backup drives and choose a new password. Your funds are only lost if you lose both your password and two of your three backups.</p>
+          <p>No. Restore your wallet with two of your backup drives and choose a new password. Your funds are only lost if you have fewer than two backup pieces left and you have also forgotten the password or lost the computer (stolen, broken). On another computer, the password alone is not enough.</p>
         </details>
         <details>
           <summary>Who holds my funds?</summary>
-          <p>Only you. The app is "non-custodial": no account, no server, nothing kept on our side. No one can shut down your wallet (only some token issuers, such as those of USDC or tokenized stocks, can freeze their own tokens)… and no one can recover it for you, which is why your backups matter.</p>
+          <p>Only you, with two exceptions: during a swap between two networks, the service you chose holds them while it runs; with Lido or Jito, the service holds the coins and you hold its token. The app is "non-custodial": no account, no server, nothing kept on our side. No one can shut down your wallet (only some token issuers, such as those of USDC or tokenized stocks, can freeze their own tokens)… and no one can recover it for you, which is why your backups matter.</p>
         </details>
         <details>
           <summary>How much does it cost?</summary>
-          <p>The app is free. It only earns a small fee on swaps and staking (0 to 1% depending on the service), always shown before you confirm. Network fees, paid to the blockchains, still apply, as with any wallet.</p>
+          <p>The app is free. It only earns a small fee on swaps and on some staking (0 to 1% depending on the service), always shown before you confirm. Swap services also take their own fee, already counted in the amount shown. Network fees, paid to the blockchains, still apply, as with any wallet.</p>
         </details>
         <details>
           <summary>Are tokenized stocks real stocks?</summary>
-          <p>They are tokens issued by Backed Assets (xStocks) that track the price of a stock or fund; according to their issuer, they are backed by the corresponding securities. They carry no voting rights. They are not for US persons and are not offered in the UK, Canada or Australia.</p>
+          <p>No. They are tokens issued by Backed Assets (xStocks) that track the price of a stock or fund; according to their issuer, they are backed by the corresponding securities. They carry no voting rights. They are not for US persons and are not offered in the UK, Canada or Australia.</p>
         </details>
         <details>
-          <summary>What is FROST, in a nutshell?</summary>
-          <p>A way of signing jointly. For an ordinary account, your key is rebuilt for a brief moment on the computer to sign a send. With a FROST account (shielded Zcash, since v2.16), the computer and a second device each sign their share and the whole key never exists: to steal the funds, someone would have to hack both devices at the same time.</p>
+          <summary>What happened to FROST?</summary>
+          <p>FROST let two devices sign a shielded Zcash send together. It is retired: the first post-quantum upgrade planned for Zcash is not expected to include a way to spend funds held under FROST, and the Zcash Foundation asks holders to move them out now. Since version 2.22.0, the wallet no longer creates FROST accounts with real ZEC. If you have one, <a href="frost-en.html">move its ZEC now</a>, before you restore the wallet or change computers.</p>
         </details>
         <details>
           <summary>Why only Windows?</summary>
-          <p>To get one platform right before opening others. A mobile version is in preparation: it will also be the second device for FROST.</p>
+          <p>To get one platform right before opening others. A mobile version is planned for later; it has not been started.</p>
         </details>
         <details>
           <summary>Can I use it now?</summary>
-          <p>Not with real amounts yet: the software hasn't been audited by an independent expert. The public version will come after that audit and code signing. The source code is already public: anyone can review it <a href="https://github.com/OpenPGP-Wallet/openpgp-wallet" target="_blank" rel="noopener">on GitHub</a>.</p>
+          <p>Not with real amounts yet: the software hasn't been audited by an independent expert, and it isn't code-signed. The builds published on GitHub are there to try it out. The version we recommend for real funds will come after the audit and code signing. The source code is public: anyone can review it <a href="https://github.com/OpenPGP-Wallet/openpgp-wallet" target="_blank" rel="noopener">on GitHub</a>.</p>
         </details>
       </div>
     </div>
@@ -623,8 +577,8 @@
 
 <footer class="footer">
   <span class="brand" style="font-size: 17px;">OpenPGP Wallet</span>
-  <span>Project in development: proof of concept, not audited. Don't trust it with significant funds. · <a href="how-it-works.html">How it works</a> · <a href="security.html">Security in detail</a> · <a href="frost-en.html">FROST</a> · <a href="https://github.com/OpenPGP-Wallet/openpgp-wallet" target="_blank" rel="noopener">Source code</a> · <a href="index.html" hreflang="fr" lang="fr">Français</a></span>
-  <span class="footer-copy">© 2026 Khadim. All rights reserved.</span>
+  <span>Project in development: proof of concept, not audited. Don't use it with funds you can't afford to lose. · <a href="how-it-works.html">How it works</a> · <a href="security.html">Security in detail</a> · <a href="frost-en.html">FROST (retired)</a> · <a href="https://github.com/OpenPGP-Wallet/openpgp-wallet" target="_blank" rel="noopener">Source code</a> · <a href="index.html" hreflang="fr" lang="fr">Français</a></span>
+  <span class="footer-copy">© 2026 Khadim. Wallet source code under the MIT license.</span>
 </footer>
 
 <script src="assets/site.js"></script>

@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <script>try { if (localStorage.getItem("openpgp-site-theme") === "light") document.documentElement.dataset.theme = "light"; } catch (e) {}</script>
-<title>Livre blanc FROST — OpenPGP Wallet</title>
-<meta name="description" content="Livre blanc d'OpenPGP Wallet : la signature FROST 2 sur 3 pour le ZEC protégé dans le pool Ironwood, entre votre ordinateur, votre téléphone et une sauvegarde hors ligne.">
+<title>Livre blanc FROST (archive) — OpenPGP Wallet</title>
+<meta name="description" content="Archive : la conception des comptes FROST 2 sur 3 d'OpenPGP Wallet pour le ZEC protégé. FROST est arrêté : ne créez pas de compte à partir de ce document.">
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
@@ -30,7 +30,6 @@
     </button>
     <a class="lang-switch" href="frost-white-paper.html" hreflang="en" lang="en" aria-label="English version">EN</a>
     <a class="guide-link" href="guide.html">Mode d'emploi</a>
-    <a class="frost-link" href="frost.html" aria-current="true">FROST</a>
   </div>
 </header>
 
@@ -39,13 +38,17 @@
   <section class="guide-hero paper-hero">
     <div class="guide-inner">
       <a class="back" href="frost.html">← Retour à FROST</a>
-      <div class="guide-eyebrow"><span class="eyebrow"><span class="num">v0.5</span> Livre blanc</span></div>
+      <div class="guide-eyebrow"><span class="eyebrow"><span class="num">v0.5</span> Livre blanc · archive</span></div>
       <h1>FROST pour le ZEC protégé, <span class="gold">dans le pool Ironwood.</span></h1>
-      <p class="lead">Comment OpenPGP Wallet va supprimer le point faible d'un portefeuille qui signe sur un seul appareil : la clé qui autorise les dépenses est partagée entre votre ordinateur, votre téléphone et une sauvegarde chiffrée hors ligne, et n'est jamais reconstituée, même au moment de signer.</p>
-      <p class="paper-meta">Khadim · novembre 2026 · 13 pages · <span lang="en">PDF</span> en anglais</p>
+      <p class="lead">Ce document de novembre 2026 décrit comment OpenPGP Wallet voulait partager la clé qui autorise les dépenses entre l'ordinateur, un téléphone et une sauvegarde chiffrée hors ligne, sans jamais la reconstituer, même au moment de signer.</p>
+      <div class="todo-box paper-archive">
+        <h3>Archive : ne créez pas de compte à partir de ce document</h3>
+        <p>FROST est arrêté dans OpenPGP Wallet, sauf sur le réseau de test. La Zcash Foundation recommande de ne plus rien construire avec, et demande d'en sortir les fonds. La récupération quantique des comptes FROST, décrite dans les sections 3, 5 et 12, n'est plus prévue. Si vous avez un compte FROST, <a href="frost.html">transférez ses ZEC maintenant</a>.</p>
+      </div>
+      <p class="paper-meta">Khadim · novembre 2026 · 13 pages · PDF en anglais</p>
       <div class="cta">
         <a class="btn btn-primary" href="docs/OpenPGP-Wallet-FROST-Ironwood-White-Paper-v0.5.pdf" target="_blank" rel="noopener">Lire le livre blanc</a>
-        <a class="btn btn-ghost" href="docs/OpenPGP-Wallet-FROST-Ironwood-White-Paper-v0.5.pdf" download>Télécharger (PDF, 90 Ko)</a>
+        <a class="btn btn-ghost" href="docs/OpenPGP-Wallet-FROST-Ironwood-White-Paper-v0.5.pdf" download>Télécharger (PDF, 96 Ko)</a>
       </div>
     </div>
   </section>
@@ -54,40 +57,40 @@
   <section class="section paper-points">
     <div class="section-inner">
       <div class="section-head">
-        <span class="eyebrow">L'essentiel</span>
+        <span class="eyebrow">Ce que le document décrit</span>
         <h2>Deux appareils, <span class="gold">une seule signature.</span></h2>
       </div>
       <div class="shields">
         <div class="shield reveal" style="--d: 0.05s">
           <span class="shield-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg></span>
-          <div><h3>Une clé jamais entière</h3><p>Créée à plusieurs (DKG) et signée à deux sur trois (FROST) : aucun appareil ne la détient jamais en entier, ni à la création ni à la signature.</p></div>
+          <div><h3>Une clé jamais entière</h3><p>Créée à plusieurs (DKG) et utilisée à deux sur trois (FROST) : aucun appareil ne la détient jamais en entier, ni à la création ni à la signature.</p></div>
         </div>
         <div class="shield reveal" style="--d: 0.1s">
           <span class="shield-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></svg></span>
-          <div><h3>Le téléphone vérifie lui-même</h3><p>Il décode la transaction et recalcule ce qu'il signe : destinataire, montant, frais et monnaie rendue. Un ordinateur infecté ne peut pas changer le destinataire ni le montant sans que le téléphone refuse.</p></div>
+          <div><h3>Le second appareil vérifie lui-même</h3><p>Il décode la transaction et recalcule ce qu'il signe : destinataire, montant, frais et monnaie rendue. Un ordinateur infecté ne peut pas changer le destinataire ni le montant sans que le second appareil le montre : lisez son écran avant d'approuver.</p></div>
         </div>
         <div class="shield reveal" style="--d: 0.15s">
           <span class="shield-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v.01M14 20h.01M17 20h4v-3"/></svg></span>
-          <div><h3>Sans serveur</h3><p>Appairage et signature par QR codes chiffrés entre vos deux appareils : aucun tiers, aucun serveur entre eux.</p></div>
+          <div><h3>Sans serveur</h3><p>Appairage et signature par QR codes chiffrés entre vos deux appareils : aucun tiers, aucun serveur entre eux.</p></div>
         </div>
         <div class="shield reveal" style="--d: 0.2s">
           <span class="shield-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4v5c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V7z"/><path d="M9 12l2 2 4-4"/></svg></span>
-          <div><h3>Un appareil perdu, rien de perdu</h3><p>La troisième part, chiffrée et rangée hors ligne, remplace l'appareil manquant pour déplacer les fonds vers un nouveau compte.</p></div>
+          <div><h3>Une troisième part, hors ligne</h3><p>Chiffrée et rangée à part, elle devait remplacer un appareil perdu et déplacer les fonds vers un nouveau compte. Si cela vous arrive aujourd'hui, <a href="frost.html">lisez d'abord cette page</a>.</p></div>
         </div>
         <div class="shield reveal" style="--d: 0.25s">
           <span class="shield-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg></span>
-          <div><h3>Sur les standards de Zcash</h3><p>ZIP 312 (FROST pour les signatures de dépense), ZIP 374 (transactions partiellement construites), ZIP 2005 (récupération quantique) et les bibliothèques FROST de la Zcash Foundation. Les messages de signature deviennent une spécification ouverte, et le format de sauvegarde un ZIP, utilisables par tout portefeuille.</p></div>
+          <div><h3>Sur les spécifications de Zcash</h3><p>ZIP 312 (FROST pour les signatures de dépense), ZIP 374 (transactions partiellement construites), ZIP 2005 (récupération quantique, abandonnée depuis pour FROST) et les bibliothèques FROST de la Zcash Foundation. Les messages de signature sont une spécification ouverte, et le format de sauvegarde a été proposé comme ZIP.</p></div>
         </div>
         <div class="shield reveal" style="--d: 0.3s">
           <span class="shield-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
-          <div><h3>Un plan en six étapes</h3><p>Du passage au pool Ironwood jusqu'à l'audit indépendant, avec de vrais tests sur le réseau principal en chemin et l'application de signature pour Android puis iPhone.</p></div>
+          <div><h3>Un plan en six étapes, arrêté à la troisième</h3><p>Le passage au pool Ironwood, le protocole, la bibliothèque, les sauvegardes et la restauration après la perte d'un appareil sont faits, avec de vrais tests sur le réseau principal ; le ZIP du format de sauvegarde n'est pas fusionné. Les applications Android et iPhone et l'audit indépendant n'ont pas commencé.</p></div>
         </div>
       </div>
       <div class="honest paper-honest reveal">
         <span class="honest-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.01"/></svg></span>
         <div>
-          <h3>Où on en est</h3>
-          <p>Depuis la version 2.16.0 (11 novembre 2026), l'application Windows du portefeuille a un onglet FROST : elle crée un compte 2 sur 3 avec un co-signataire par QR codes, coordonne les dépenses et, depuis la 2.18.0, restaure un compte à partir de son fichier de sauvegarde. Pour l'instant, le co-signataire est l'outil de test pour ordinateur de <a href="https://github.com/OpenPGP-Wallet/frost-zec" target="_blank" rel="noopener">frost-zec</a>, la bibliothèque de référence de la spécification ; l'application pour téléphone est la prochaine phase. Des dépenses et un exercice de restauration ont eu lieu sur le réseau principal, avec de petits montants. Le format de sauvegarde est proposé comme ZIP sur zcash/zips (<a href="https://github.com/zcash/zips/pull/1432" target="_blank" rel="noopener">#1432</a>), co-écrit avec aryaethn, et deux implémentations passent ses vecteurs de test. Rien n'a été relu par un auditeur indépendant, et sur l'ordinateur la part dépend encore du coffre OpenPGP du portefeuille, un point que la section 8 explique et que nous allons corriger. Ce document présente la conception, pour qu'elle puisse être discutée publiquement.</p>
+          <h3>Où cela s'est arrêté</h3>
+          <p>L'onglet FROST est arrivé dans l'application Windows avec la version 2.16.0 (11 novembre 2026), avec un co-signataire de test pour ordinateur, <a href="https://github.com/OpenPGP-Wallet/frost-zec" target="_blank" rel="noopener">frost-zec</a>. <a href="https://github.com/OpenPGP-Wallet/frost-zec#transactions-on-mainnet" target="_blank" rel="noopener">Des dépenses</a> et un exercice de restauration ont eu lieu sur le réseau principal, avec de petits montants. Zcash Community Grants finance les deuxième et troisième étapes (<a href="https://forum.zcashcommunity.com/t/58172" target="_blank" rel="noopener">subvention n° 490</a>). L'application pour téléphone n'a pas été publiée, et aucun auditeur indépendant n'a relu ce travail. Depuis la version 2.22.0 (25 décembre 2026), le portefeuille ne crée plus de compte FROST avec de vrais ZEC ; il permet seulement de vider ceux qui existent déjà. Le format de sauvegarde a été proposé comme ZIP (<a href="https://github.com/zcash/zips/pull/1432" target="_blank" rel="noopener">#1432</a>), avec aryaethn ; les éditeurs des ZIP n'ont pas encore décidé de sa suite. Le document date de novembre : là où il dit autre chose que cette page, c'est cette page qui est à jour.</p>
         </div>
       </div>
     </div>
@@ -103,8 +106,8 @@
 
 <footer class="footer">
   <span class="brand" style="font-size: 17px;">OpenPGP Wallet</span>
-  <span>Projet en développement : preuve de concept, non auditée. N'y confiez pas de fonds importants. · <a href="index.html">Accueil</a> · <a href="guide.html">Mode d'emploi</a> · <a href="securite.html">Sécurité en détail</a> · <a href="frost.html">FROST</a> · <a href="https://github.com/OpenPGP-Wallet/openpgp-wallet" target="_blank" rel="noopener">Code source</a> · <a href="frost-white-paper.html" hreflang="en" lang="en">English</a></span>
-  <span class="footer-copy">© 2026 Khadim. Tous droits réservés.</span>
+  <span>Projet en développement : preuve de concept, non auditée. N'y mettez pas de fonds que vous ne pouvez pas vous permettre de perdre. · <a href="index.html">Accueil</a> · <a href="guide.html">Mode d'emploi</a> · <a href="securite.html">Sécurité en détail</a> · <a href="frost.html">FROST (arrêté)</a> · <a href="https://github.com/OpenPGP-Wallet/openpgp-wallet" target="_blank" rel="noopener">Code source</a> · <a href="frost-white-paper.html" hreflang="en" lang="en">English</a></span>
+  <span class="footer-copy">© 2026 Khadim. Code source du portefeuille sous licence MIT.</span>
 </footer>
 
 <script src="assets/site.js"></script>

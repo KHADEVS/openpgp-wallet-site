@@ -1,152 +1,19 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <script>try { if (localStorage.getItem("openpgp-site-theme") === "light") document.documentElement.dataset.theme = "light"; } catch (e) {}</script>
-<title>FROST — OpenPGP Wallet</title>
-<meta name="description" content="FROST: split the signature. OpenPGP Wallet, a project in development.">
+<title>FROST is retired — OpenPGP Wallet</title>
+<meta name="description" content="OpenPGP Wallet no longer creates FROST accounts with real ZEC. If you have one, here is how to move its ZEC, and why to do it now.">
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="alternate" hreflang="fr" href="frost.html">
 <link rel="alternate" hreflang="en" href="frost-en.html">
 <link rel="stylesheet" href="assets/site.css">
-<style>
-  :root {
-    --bg: #060708;
-    --line-2: #2a3039;
-    --text: #f4f5f7;
-    --muted: #a3aab5;
-    --accent: #7c93ff;
-    --accent-soft: rgba(124, 147, 255, 0.14);
-    --warn: #ffb648;
-    --gutter: clamp(20px, 5vw, 64px);
-    --font-display: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
-    --font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  }
-
-  /* Passage en fondu entre les pages du site (navigateurs qui le prennent en charge). */
-  @view-transition { navigation: auto; }
-
-  * { box-sizing: border-box; }
-  body {
-    margin: 0;
-    background: var(--bg);
-    color: var(--text);
-    font-family: var(--font-body);
-    -webkit-font-smoothing: antialiased;
-    overflow-x: hidden;
-  }
-  a { color: inherit; text-decoration: none; }
-  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
-
-  /* ===== Navigation (mêmes règles que index.html) ===== */
-  .nav {
-    position: fixed; inset: 0 0 auto 0; z-index: 40;
-    height: 72px; display: flex; align-items: center; gap: 24px;
-    padding: 0 clamp(20px, 3vw, 40px);
-    background: rgba(6, 7, 8, 0.72);
-    backdrop-filter: saturate(140%) blur(14px);
-    -webkit-backdrop-filter: saturate(140%) blur(14px);
-    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-  }
-  .brand { display: flex; align-items: center; gap: 11px; font-family: var(--font-display); font-weight: 700; font-size: 19px; letter-spacing: -0.01em; white-space: nowrap; }
-  .brand-mark { width: 30px; height: 30px; border-radius: 9px; display: grid; place-items: center; background: linear-gradient(145deg, #1d2330, #0d1016); border: 1px solid var(--line-2); }
-  .nav-actions { margin-left: auto; display: flex; align-items: center; gap: 12px; }
-  .badge-private {
-    font-size: 12px; font-weight: 700; letter-spacing: 0.08em; white-space: nowrap;
-    color: var(--warn); border: 1px solid rgba(255, 182, 72, 0.35); background: rgba(255, 182, 72, 0.06);
-    padding: 6px 12px; border-radius: 999px;
-  }
-  .lang-switch { height: 40px; padding: 0 14px; display: inline-flex; align-items: center; border: 1px solid var(--line-2); border-radius: 10px; color: var(--muted); font-weight: 600; font-size: 14px; letter-spacing: 0.04em; transition: color 0.2s, border-color 0.2s; }
-  .lang-switch:hover { color: var(--text); border-color: #3d4450; }
-  .frost-link {
-    height: 40px; padding: 0 16px; display: inline-flex; align-items: center; border-radius: 10px;
-    font-family: var(--font-display); font-weight: 700; font-size: 14px; letter-spacing: 0.18em;
-    color: var(--text); background: var(--accent-soft); border: 1px solid rgba(124, 147, 255, 0.45);
-    transition: background 0.2s, color 0.2s, border-color 0.2s;
-  }
-  .frost-link:hover, .frost-link[aria-current="page"] { background: var(--accent); border-color: var(--accent); color: #060708; }
-
-  /* ===== « Divisez / la signature » =====
-     La phrase s'écrit d'abord sur une ligne, une barre oblique la coupe, puis
-     les deux moitiés s'écartent de part et d'autre de la barre : « Divisez »
-     en haut, « la signature » en bas. Un clic rejoue l'animation. */
-  .frost-stage {
-    min-height: 100vh; min-height: 100svh;
-    display: grid; place-items: center;
-    padding: 96px var(--gutter) 48px;
-  }
-  .split {
-    display: flex; align-items: center;
-    font-family: var(--font-display); font-weight: 700; text-transform: uppercase;
-    font-size: clamp(24px, 7.4vw, 100px); line-height: 1; letter-spacing: -0.02em;
-    cursor: pointer; user-select: none; -webkit-tap-highlight-color: transparent;
-  }
-  .part { display: inline-block; white-space: nowrap; }
-  .slash {
-    display: inline-block; flex-shrink: 0;
-    width: 0.07em; height: 2.4em; margin: 0 0.13em; border-radius: 999px;
-    background: linear-gradient(180deg, #c3ceff, var(--accent));
-    box-shadow: 0 0 0.3em rgba(124, 147, 255, 0.55);
-    transform: rotate(22deg);
-    clip-path: inset(0 0 100% 0);
-  }
-  .frost-content {
-    display: flex; flex-direction: column; align-items: center;
-    gap: clamp(28px, 5vw, 56px); text-align: center;
-  }
-  .frost-credit {
-    margin: 0; font-size: clamp(12px, 1.2vw, 15px); font-weight: 600;
-    letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted);
-  }
-  .frost-credit strong { color: var(--text); font-family: var(--font-display); font-weight: 700; }
-  .frost-soon {
-    margin: 0; padding: 8px 18px 8px calc(18px + 0.32em); border-radius: 999px;
-    font-family: var(--font-display); font-size: clamp(13px, 1.3vw, 16px); font-weight: 700;
-    letter-spacing: 0.32em; text-transform: uppercase; color: var(--accent);
-    background: var(--accent-soft); border: 1px solid rgba(124, 147, 255, 0.45);
-  }
-  .play .frost-credit { animation: frost-fade 0.8s ease 0.15s both; }
-  .play .frost-soon { animation: frost-fade 0.8s ease 2.5s both; }
-  .frost-stage { position: relative; }
-  .frost-stage .scroll-hint { animation: frost-fade 0.8s ease 3s both; }
-  @keyframes frost-fade {
-    from { opacity: 0; transform: translateY(8px); }
-    to { opacity: 1; transform: none; }
-  }
-  .play .part { animation: frost-appear 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
-  .play .slash { animation: frost-cut 0.42s cubic-bezier(0.7, 0, 0.3, 1) 1.2s both; }
-  .play .left { animation: frost-appear 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) both, frost-left 0.8s cubic-bezier(0.2, 0.9, 0.25, 1) 1.62s forwards; }
-  .play .right { animation: frost-appear 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) 0.08s both, frost-right 0.8s cubic-bezier(0.2, 0.9, 0.25, 1) 1.62s forwards; }
-
-  @keyframes frost-appear {
-    from { opacity: 0; transform: translateY(0.25em); filter: blur(6px); }
-    to { opacity: 1; transform: none; filter: none; }
-  }
-  @keyframes frost-cut {
-    from { clip-path: inset(0 0 100% 0); }
-    to { clip-path: inset(0 0 0 0); }
-  }
-  @keyframes frost-left { from { transform: none; } to { transform: translate(0.12em, -0.58em); } }
-  @keyframes frost-right { from { transform: none; } to { transform: translate(-0.12em, 0.58em); } }
-
-  @media (max-width: 640px) {
-    .nav { height: 64px; gap: 12px; padding: 0 16px; }
-    .nav-actions { gap: 8px; }
-    .badge-private { display: none; }
-    .lang-switch { height: 36px; padding: 0 12px; }
-    .frost-link { height: 36px; padding: 0 12px; }
-  }
-
-  /* Mouvement réduit : état final directement. */
-  @media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after { animation-duration: 0.01ms !important; animation-delay: 0s !important; transition-duration: 0.01ms !important; transition-delay: 0s !important; }
-  }
-</style>
 </head>
-<body class="frost-page">
+<body>
 
 <header class="nav">
   <a class="brand" href="en.html" aria-label="OpenPGP Wallet, home">
@@ -155,14 +22,6 @@
     </span>
     OpenPGP Wallet
   </a>
-  <nav class="nav-links" aria-label="Sections">
-    <a href="#frost-idea">The idea</a>
-    <a href="#frost-why">Why</a>
-    <a href="#frost-how">How</a>
-    <a href="#frost-base">Foundations</a>
-    <a href="#frost-status">Where we stand</a>
-    <a href="frost-white-paper.html">White paper</a>
-  </nav>
   <div class="nav-actions">
     <a class="gh-link" href="https://github.com/OpenPGP-Wallet/openpgp-wallet" target="_blank" rel="noopener" aria-label="Source code on GitHub" title="Source code on GitHub"><svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg></a>
     <button class="theme-toggle" type="button" id="theme-toggle" data-to-light="Switch to light theme" data-to-dark="Switch to dark theme" aria-label="Switch to light theme" title="Switch to light theme">
@@ -171,206 +30,118 @@
     </button>
     <a class="lang-switch" href="frost.html" hreflang="fr" lang="fr" aria-label="Version française">FR</a>
     <a class="guide-link" href="how-it-works.html">How it works</a>
-    <a class="frost-link" href="frost-en.html" aria-current="page">FROST</a>
   </div>
 </header>
 
-<nav class="dots" aria-label="Section navigation">
-  <a class="dot" href="#frost-idea" title="The idea" aria-label="The idea"></a>
-  <a class="dot" href="#frost-why" title="Why" aria-label="Why"></a>
-  <a class="dot" href="#frost-how" title="How it will work" aria-label="How it will work"></a>
-  <a class="dot" href="#frost-base" title="Solid foundations" aria-label="Solid foundations"></a>
-  <a class="dot" href="#frost-status" title="Where we stand" aria-label="Where we stand"></a>
-</nav>
+<main>
+  <section class="deep">
+    <div class="deep-inner">
+      <a class="back" href="en.html">← Back to home</a>
+      <div style="margin-top: 36px"><span class="eyebrow">FROST · retired</span></div>
+      <h2>FROST is retired. If you have a FROST account, move its ZEC now.</h2>
+      <p class="lead">With a FROST account, two devices signed each shielded Zcash send together. Since version 2.22.0 (December 25, 2026), the wallet no longer creates these accounts with real ZEC. For those that already exist, it shows a warning and allows one thing only: emptying them, with the co-signer. If you never created a FROST account, there is nothing to do.</p>
 
-<main class="frost-stage">
-  <a class="back frost-back" href="en.html">← Back to home</a>
-  <div class="frost-content play">
-    <p class="frost-credit"><strong>FROST</strong> by the Zcash Foundation</p>
-    <div class="split" role="img" aria-label="Split the signature" tabindex="0" title="Replay">
-      <span class="part left" aria-hidden="true">Split</span>
-      <span class="slash" aria-hidden="true"></span>
-      <span class="part right gold" aria-hidden="true">the signature</span>
-    </div>
-    <p class="frost-soon">In the wallet since v2.16</p>
-  </div>
-  <a class="scroll-hint" href="#frost-idea" aria-label="Scroll down">
-    <span>Learn more</span>
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v13M6 13l6 6 6-6"/></svg>
-  </a>
-</main>
-
-<!-- ===== The idea ===== -->
-<section class="section" id="frost-idea">
-  <div class="section-inner">
-    <div class="section-head">
-      <span class="eyebrow"><span class="num">01</span> The idea</span>
-      <h2>After the backup, <span class="gold">split the signature.</span></h2>
-      <p class="lead">OpenPGP Wallet already splits your backup into three pieces, any two of which are enough. FROST takes the same logic to the most sensitive moment: signing a send. Several devices each sign their share, and the whole key is never rebuilt.</p>
-    </div>
-    <div class="compare">
-      <div class="compare-col reveal" style="--d: 0.05s">
-        <div class="compare-title">Today</div>
-        <div class="compare-row ok"><span>Backup</span><b>3 pieces, any 2 are enough</b></div>
-        <div class="compare-row warn"><span>Signature</span><b>On the computer, the key is rebuilt for a brief moment</b></div>
-        <div class="compare-row warn"><span>Malware on the computer</span><b>Could, in theory, catch the key at that moment</b></div>
-      </div>
-      <div class="compare-col next reveal" style="--d: 0.2s">
-        <div class="compare-title">With FROST</div>
-        <div class="compare-row ok"><span>Backup</span><b>3 pieces, any 2 are enough</b></div>
-        <div class="compare-row ok"><span>Signature</span><b>Computer + phone, each its own share: the key never exists whole</b></div>
-        <div class="compare-row ok"><span>Malware on the computer</span><b>Can't send anything on its own: it would also need the phone</b></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ===== Why ===== -->
-<section class="feature reverse" id="frost-why">
-  <div class="feature-inner">
-    <div class="feature-copy">
-      <span class="eyebrow"><span class="num">02</span> Why</span>
-      <h2>A second device you can trust, <span class="gold">with the phone you already own.</span></h2>
-      <p class="lead">The one limit of a software wallet is a computer that's already infected. Hardware wallets solve it with a separate device and its own screen. FROST brings that second device and that trusted screen without buying anything: your phone. A phone has no secure chip like a hardware wallet, but malware on the computer alone can no longer move your funds.</p>
-      <ul class="ticks">
-        <li>The phone shows the real recipient and the real amount, even if the computer lies.</li>
-        <li>You approve at a glance (Face ID or fingerprint): nothing more to do than today.</li>
-        <li>Phone lost or broken? The backup share, kept safe, takes over: any two out of three are always enough.</li>
-      </ul>
-    </div>
-    <div class="feature-visual">
-      <div class="phone reveal" style="--d: 0.1s" role="img" aria-label="Phone: signing request, 0.5 shielded ZEC to a Zcash address, approve button">
-        <div class="phone-status" aria-hidden="true"><span>9:41</span><span class="phone-island"></span><span class="phone-icons"><svg width="17" height="11" viewBox="0 0 17 11" fill="currentColor"><rect x="0" y="7" width="3" height="4" rx="1"/><rect x="4.5" y="5" width="3" height="6" rx="1"/><rect x="9" y="2.5" width="3" height="8.5" rx="1"/><rect x="13.5" y="0" width="3" height="11" rx="1"/></svg><svg width="25" height="12" viewBox="0 0 25 12" fill="none"><rect x="0.5" y="0.5" width="21" height="11" rx="3.5" stroke="currentColor" opacity="0.5"/><rect x="2" y="2" width="16" height="8" rx="2" fill="currentColor"/><rect x="23" y="4" width="1.5" height="4" rx="0.75" fill="currentColor" opacity="0.5"/></svg></span></div>
-        <div class="phone-screen">
-          <div class="phone-app">OpenPGP Wallet</div>
-          <div class="phone-title">Signing request</div>
-          <div class="phone-sub">from your computer</div>
-          <div class="phone-amount">0.5 ZEC<span>to u1qh…7x4e</span></div>
-          <div class="phone-lines">
-            <div><span>Network</span><b>Shielded Zcash</b></div>
-            <div><span>Recipient</span><b>u1qh…7x4e</b></div>
-            <div><span>Fee</span><b>0.0001 ZEC</b></div>
-          </div>
-          <div class="phone-signed">✓ Checked by this phone itself</div>
-          <div class="phone-btn">Approve with Face ID</div>
-          <div class="phone-cancel">Decline</div>
+      <div class="group">
+        <div class="group-title warn">If you have a FROST account</div>
+        <div class="item">
+          <h3>Who has to act, and when</h3>
+          <p>This concerns you if you created a FROST account on Zcash Mainnet, with this wallet (versions 2.16 to 2.21) or with the frost-zec tool. If you only used that tool, follow <a href="https://github.com/OpenPGP-Wallet/frost-zec#moving-funds-out-of-a-mainnet-group" target="_blank" rel="noopener">its README</a> instead of the steps below. Move your ZEC now: it has to be out before Zcash's interim post-quantum protocol arrives, planned for the next upgrade, NU9, and possibly the one after. NU9 is targeted for January 2027; once it is active, version 2.22.0 can no longer send ZEC. Shielded sends could also be paused before that, at any time, in an emergency.</p>
         </div>
-        <div class="phone-home" aria-hidden="true"></div>
+        <div class="item">
+          <h3>Before you start</h3>
+          <p>Empty the FROST account <strong>before</strong> you restore the wallet or change computers: your USB backup drives don't contain this account, and a restore with a new password leaves it locked.</p>
+        </div>
+        <div class="item">
+          <h3>1. Update the wallet</h3>
+          <p>Install <a href="https://github.com/OpenPGP-Wallet/openpgp-wallet/releases" target="_blank" rel="noopener">version 2.22.0 or later</a> over the old one: your data is kept. Versions up to 2.20.2 have not been able to send ZEC since Zcash's upgrade of December 17, 2026.</p>
+        </div>
+        <div class="item">
+          <h3>2. Update the co-signer</h3>
+          <p>You need frost-zec 0.3.0 or later: <code>cargo install frost-zec --locked</code>. This command needs <a href="https://rustup.rs" target="_blank" rel="noopener">Rust</a>. Add <code>--features camera</code> to read QR codes with a webcam. Older versions have refused to sign since that same upgrade.</p>
+        </div>
+        <div class="item">
+          <h3>3. Prepare the transfer</h3>
+          <p>Open the wallet with your password. In the FROST tab, click <strong>Sync</strong>, then, on the Mainnet card, <strong>Move everything to my ZEC account…</strong> Windows shows the address, the amount and the fee: everything, less the fee, goes to the shielded address of the open profile. After you confirm, you have 5 seconds to cancel.</p>
+        </div>
+        <div class="item">
+          <h3>4. Sign with the co-signer</h3>
+          <p>If it is on the same computer as the wallet, first run <code>frost-zec qr sign --as cosigner --state FOLDER --via clipboard</code>, where FOLDER is its usual folder. In the wallet, enter your password, click <strong>Create the request</strong>, then <strong>Copy as text</strong>: the co-signer reads it by itself. Check what it shows, type <code>y</code> then Enter to approve, and in the wallet click <strong>Paste the co-signer's message</strong>. With two computers, the exchange goes through webcams or files: <a href="https://github.com/OpenPGP-Wallet/frost-zec/blob/master/docs/guide.md#with-qr-codes-two-computers-cameras" target="_blank" rel="noopener">the frost-zec guide</a> explains it.</p>
+        </div>
+        <div class="item">
+          <h3>5. Check, then remove the account</h3>
+          <p>Wait until the ZEC shows on the "Shielded Zcash" card and the FROST account shows 0 after a sync. Then click <strong>Remove this account from the wallet</strong>: its files are set aside, not deleted. Send nothing more to its address.</p>
+        </div>
+        <div class="item">
+          <h3>You see "more than 4 spends in one transaction"?</h3>
+          <p>Nothing was sent and nothing is lost. With version 2.22.0, the transfer stops when the account holds more than four unspent payments, change included. Then use the co-signer and the backup, as for a lost computer, or write to us.</p>
+        </div>
+        <div class="item">
+          <h3>The computer is lost, or the account is locked after a restore</h3>
+          <p>The co-signer and the backup (usually the file <code>member3-backup.zkfrost</code> and its 12 words) are enough to send everything to an ordinary shielded address, for example the one of your restored wallet. This is done on the command line, without the wallet, with two developer tools: zcash-devtool prepares the transaction, and frost-zec signs it. The steps are in <a href="https://github.com/OpenPGP-Wallet/frost-zec#moving-funds-out-of-a-mainnet-group" target="_blank" rel="noopener">frost-zec's README</a>. If you are not comfortable with these tools, write to <a href="mailto:openpgp-wallet@protonmail.com">openpgp-wallet@protonmail.com</a> before you start.</p>
+        </div>
+        <div class="item">
+          <h3>The co-signer is lost</h3>
+          <p>The wallet can't sign with the backup in place of the co-signer. Keep the computer and the backup, don't remove the account, and write to <a href="mailto:openpgp-wallet@protonmail.com">openpgp-wallet@protonmail.com</a>. Never send your backup, its 12 words or your password: we will never ask for them.</p>
+        </div>
+        <div class="item">
+          <h3>Did you remove a FROST account from the wallet?</h3>
+          <p>It no longer shows in the FROST tab, even if it still held ZEC. In that case, its files are still on the computer, in the folder <code>%APPDATA%\com.pgpwalletpoc.app\zcash_frost_removed</code>: don't delete them, and write to us.</p>
+        </div>
+        <div class="item">
+          <h3>What has been tried</h3>
+          <p>When version 2.22.0 came out, the button "Move everything to my ZEC account…" had been tried on Testnet, not with funds on Mainnet. No send from an ordinary shielded ZEC account had been made there with this version either. With frost-zec alone, a Mainnet group was emptied on December 25, 2026, <a href="https://mainnet.zcashexplorer.app/transactions/c8bf49fc1980a61c3ea6fe0006607ad592846146d16d8fbc37b6e9dfd6cf0192" target="_blank" rel="noopener">with both devices</a>, then <a href="https://mainnet.zcashexplorer.app/transactions/f1b4da01acd599f51b924cb79ea3eb7771e4384a58f11e1ee091306106eb122d" target="_blank" rel="noopener">as if one of them was lost</a>.</p>
+        </div>
       </div>
-    </div>
-  </div>
-</section>
 
-<!-- ===== How ===== -->
-<section class="section" id="frost-how">
-  <div class="section-inner">
-    <div class="section-head center">
-      <span class="eyebrow"><span class="num">03</span> How it will work</span>
-      <h2>One setup, instant pairing, and native verification every time.</h2>
-    </div>
-    <div class="steps">
-      <div class="step-card reveal" style="--d: 0.05s">
-        <span class="step-num">1</span>
-        <h3>Pair</h3>
-        <p>Just once: the computer shows a QR code, the phone scans it. The two devices create their shares together, then talk over an end-to-end encrypted channel.</p>
+      <div class="group">
+        <div class="group-title">Why FROST is being retired</div>
+        <div class="item">
+          <h3>Zcash is working to replace elliptic curves</h3>
+          <p>On December 23, 2026, the Zcash Foundation <a href="https://zfnd.org/frost-on-zcash-stop-new-deployments-and-move-funds-out-of-frost-multisigs/" target="_blank" rel="noopener">recommended</a> against building anything new for Zcash on FROST, and asked anyone who holds ZEC under FROST to move it out now. <a href="https://github.com/zcash/pqzcash/issues/49#issuecomment-7879162707" target="_blank" rel="noopener">A ZIP Editor</a>, one of the people who look after Zcash's specifications, also advises against any further deployment. FROST relies on elliptic curves, which Zcash is working to replace on an accelerated timeline.</p>
+        </div>
+        <div class="item">
+          <h3>ZEC under FROST would likely be frozen</h3>
+          <p>The first post-quantum upgrade planned for Zcash is not expected to include a way to spend funds held under FROST. Funds in an ordinary shielded account are designed to stay recoverable, from the secret their spending key comes from. In a FROST account, several devices create that key together, and it comes from no such secret. A recovery specific to FROST had been described, and our accounts were designed for it: it will not be deployed.</p>
+        </div>
       </div>
-      <div class="step-card reveal" style="--d: 0.15s">
-        <span class="step-num">2</span>
-        <h3>Request</h3>
-        <p>You prepare a send on the computer, just like today. It passes the transaction to the phone in encrypted QR codes.</p>
-      </div>
-      <div class="step-card reveal" style="--d: 0.25s">
-        <span class="step-num">3</span>
-        <h3>Approve</h3>
-        <p>The phone checks the send on its own and shows it; you approve it at a glance and it signs its share. The computer adds its own: together they form an ordinary signature, accepted by the network.</p>
-      </div>
-    </div>
-  </div>
-</section>
 
-<!-- ===== Foundations ===== -->
-<section class="section" id="frost-base">
-  <div class="section-inner">
-    <div class="section-head">
-      <span class="eyebrow"><span class="num">04</span> Solid foundations</span>
-      <h2>No homemade cryptography.</h2>
-      <p class="lead">Joint signing is no place to improvise. The project builds on the most serious work available.</p>
-    </div>
-    <div class="shields">
-      <div class="shield reveal" style="--d: 0.05s">
-        <span class="shield-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg></span>
-        <div><h3>A public standard</h3><p>FROST (Flexible Round-Optimized Schnorr Threshold) is standardized by the IETF as RFC 9591.</p></div>
+      <div class="group">
+        <div class="group-title">What exists instead today</div>
+        <div class="item">
+          <h3>Your ordinary shielded ZEC account</h3>
+          <p>It is the "Shielded Zcash" card in the wallet. Between two shielded addresses, the amount, sender and recipient are encrypted, and the funds are designed to stay recoverable. But a single key signs, on the computer: there is no second device any more.</p>
+        </div>
+        <div class="item">
+          <h3>A shared account, with post-quantum signatures</h3>
+          <p>Mainnet has accepted it since December 17, 2026: several signers approve each send. This account is not shielded: the address, the balance and the amounts are public. This wallet doesn't support it. We are proposing a backup format for these accounts, so that losing the group's file doesn't lock the money: <a href="https://github.com/OpenPGP-Wallet/zip48-backup" target="_blank" rel="noopener">zip48-backup</a>, a public draft that no one else has reviewed yet, not to be used with real funds.</p>
+        </div>
+        <div class="item">
+          <h3>Several signers on a shielded account</h3>
+          <p>The Zcash Foundation has nothing to recommend today. It says this will likely only be available well into 2027, and gives no date.</p>
+        </div>
       </div>
-      <div class="shield reveal" style="--d: 0.1s">
-        <span class="shield-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 18l6-6-6-6M8 6l-6 6 6 6"/></svg></span>
-        <div><h3>The Zcash Foundation's implementation</h3><p>Its open-source Rust libraries, used as is by frost-zec and the wallet, and checked against the official test vectors.</p></div>
-      </div>
-      <div class="shield reveal" style="--d: 0.15s">
-        <span class="shield-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9 9h6l-6 6h6"/></svg></span>
-        <div><h3>Already in the Zcash ecosystem</h3><p>The app already uses Zcash's official library (librustzcash) for transparent and shielded (Ironwood) Zcash.</p></div>
-      </div>
-      <div class="shield reveal" style="--d: 0.2s">
-        <span class="shield-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
-        <div><h3>Shielded Zcash first</h3><p>The work starts with shielded Zcash. Solana, NEAR, Stellar and Bitcoin (Taproot addresses) also use Schnorr-type signatures, the kind FROST produces: they could follow later, funded separately.</p></div>
-      </div>
-      <div class="shield reveal" style="--d: 0.25s">
-        <span class="shield-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg></span>
-        <div><h3>What FROST doesn't cover</h3><p>Ethereum and compatible networks, Tron, XRP and Dogecoin sign differently (ECDSA): they need another, heavier family of protocols, considered later.</p></div>
-      </div>
-      <div class="shield reveal" style="--d: 0.3s">
-        <span class="shield-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg></span>
-        <div><h3>Without touching what works</h3><p>A FROST account is a separate account, in its own tab: your other accounts and the wallet's backup stay as they are, and the FROST protocol lives in its own crate, frost-zec.</p></div>
-      </div>
-    </div>
-  </div>
-</section>
 
-<!-- ===== Status ===== -->
-<section class="status" id="frost-status">
-  <div class="status-inner">
-    <span class="eyebrow"><span class="num">05</span> Where we stand</span>
-    <h2>In the wallet. <span class="gold">The phone app comes next.</span></h2>
-    <div class="roadmap">
-      <div class="step reveal" style="--d: 0.05s"><span class="step-badge done">✓</span><span>Design published in the <a href="frost-white-paper.html">white paper</a> (v0.5): devices, pairing channel, transaction checks and how the shares are stored</span></div>
-      <div class="step reveal" style="--d: 0.1s"><span class="step-badge done">✓</span><span><strong>Research prototype</strong> (<a href="https://github.com/OpenPGP-Wallet/frost-zec" target="_blank" rel="noopener">frost-zec</a>): three 2-of-3 spends on mainnet on October 15, 2026, two of them with a co-signer that checks the transaction itself before signing</span></div>
-      <div class="step reveal" style="--d: 0.15s"><span class="step-badge done">✓</span><span><strong>In the wallet</strong> (Windows, v2.16.0, November 11, 2026): a FROST tab that pairs over QR codes through an end-to-end encrypted channel, creates the 2-of-3 account and coordinates spends; recovery from the backup file since v2.18.0; since v2.20.1 (November 28, 2026), sends pay the lower network fee of ZIP 2009. For now the co-signer is the desktop test tool of frost-zec</span></div>
-      <div class="step reveal" style="--d: 0.2s"><span class="step-badge done">✓</span><span><strong>Open specification</strong> (v1.3) and the <a href="https://crates.io/crates/frost-zec" target="_blank" rel="noopener">frost-zec crate</a> on crates.io; on November 9, 2026, a vault shared with a Zafe user spent on mainnet in both directions</span></div>
-      <div class="step reveal" style="--d: 0.25s"><span class="step-badge done">✓</span><span><strong>Computer share</strong> (v2.19.0, November 20, 2026): it no longer opens without the device password, strengthened with Argon2id, even for someone who breaks the wallet's OpenPGP vault (<a href="frost-white-paper.html">white paper</a>, section 8). A key sealed in the TPM will follow once Windows Hello can approve a send</span></div>
-      <div class="step next reveal" style="--d: 0.3s"><span class="step-badge next">1</span><span><strong>Backup format as a ZIP:</strong> open on zcash/zips (<a href="https://github.com/zcash/zips/pull/1432" target="_blank" rel="noopener">#1432</a>), co-owned with aryaethn, with two implementations passing its test vectors</span></div>
-      <div class="step reveal" style="--d: 0.35s"><span class="step-badge todo">2</span><span>Mobile app, Android then iPhone: check the request, approve at a glance</span></div>
-      <div class="step reveal" style="--d: 0.4s"><span class="step-badge todo">3</span><span>Independent security audit, before any use beyond small amounts</span></div>
+      <div class="group">
+        <div class="group-title">What stays online</div>
+        <div class="item">
+          <h3>The white paper</h3>
+          <p><a href="frost-white-paper.html">The design of our FROST accounts</a>, from November 2026, is kept as an archive. The quantum recovery it describes is no longer planned, and the phone co-signer it announces was not released.</p>
+        </div>
+        <div class="item">
+          <h3>frost-zec</h3>
+          <p><a href="https://github.com/OpenPGP-Wallet/frost-zec" target="_blank" rel="noopener">The open-source library and its co-signer</a> stay public, to move funds out and for research on Testnet, Zcash's test network. Since version 0.3.0, the tool no longer creates a group on Mainnet. The wallet's FROST tab keeps Testnet too.</p>
+        </div>
+      </div>
     </div>
-    <div class="cta" style="justify-content: center; margin-top: 48px;">
-      <a class="btn btn-primary" href="frost-white-paper.html">Read the white paper</a>
-      <a class="btn btn-ghost" href="en.html">Discover OpenPGP Wallet</a>
-      <a class="btn btn-ghost" href="en.html#sec-status">Wallet project status</a>
-    </div>
-  </div>
-</section>
+  </section>
+</main>
 
 <footer class="footer">
   <span class="brand" style="font-size: 17px;">OpenPGP Wallet</span>
-  <span>Project in development: proof of concept, not audited. Don't trust it with significant funds. · <a href="en.html">Home</a> · <a href="how-it-works.html">How it works</a> · <a href="security.html">Security in detail</a> · <a href="frost-white-paper.html">White paper</a> · <a href="https://github.com/OpenPGP-Wallet/openpgp-wallet" target="_blank" rel="noopener">Source code</a> · <a href="frost.html" hreflang="fr" lang="fr">Français</a></span>
-  <span class="footer-copy">© 2026 Khadim. All rights reserved.</span>
+  <span>Project in development: proof of concept, not audited. Don't use it with funds you can't afford to lose. · <a href="en.html">Home</a> · <a href="how-it-works.html">How it works</a> · <a href="security.html">Security in detail</a> · <a href="https://github.com/OpenPGP-Wallet/openpgp-wallet" target="_blank" rel="noopener">Source code</a> · <a href="frost.html" hreflang="fr" lang="fr">Français</a></span>
+  <span class="footer-copy">© 2026 Khadim. Wallet source code under the MIT license.</span>
 </footer>
 
-<script>
-  // Rejoue l'animation au clic (ou Entrée / Espace).
-  const split = document.querySelector(".split");
-  const content = document.querySelector(".frost-content");
-  const replay = () => {
-    content.classList.remove("play");
-    void content.offsetWidth;
-    content.classList.add("play");
-  };
-  split.addEventListener("click", replay);
-  split.addEventListener("keydown", (e) => {
-    if (e.key === "Enter" || e.key === " ") {
-      e.preventDefault();
-      replay();
-    }
-  });
-</script>
 <script src="assets/site.js"></script>
 </body>
 </html>
