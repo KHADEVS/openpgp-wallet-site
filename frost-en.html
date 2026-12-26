@@ -45,7 +45,7 @@
         <div class="group-title warn">If you have a FROST account</div>
         <div class="item">
           <h3>Who has to act, and when</h3>
-          <p>This concerns you if you created a FROST account on Zcash Mainnet, with this wallet (versions 2.16 to 2.21) or with the frost-zec tool. If you only used that tool, follow <a href="https://github.com/OpenPGP-Wallet/frost-zec#moving-funds-out-of-a-mainnet-group" target="_blank" rel="noopener">its README</a> instead of the steps below. Move your ZEC now: it has to be out before Zcash's interim post-quantum protocol arrives, planned for the next upgrade, NU9, and possibly the one after. NU9 is targeted for January 2027; once it is active, version 2.22.0 can no longer send ZEC. Shielded sends could also be paused before that, at any time, in an emergency.</p>
+          <p>This concerns you if you created a FROST account on Zcash Mainnet, with this wallet (versions 2.16 to 2.21) or with the frost-zec tool. If you only used that tool, follow <a href="https://github.com/OpenPGP-Wallet/frost-zec#moving-funds-out-of-a-mainnet-group" target="_blank" rel="noopener">its README</a> instead of the steps below. Move your ZEC now: it has to be out before Zcash's interim post-quantum protocol arrives, planned for the next upgrade, NU9, and possibly the one after. NU9 is targeted for January 2027; once it is active, version 2.22.1 and older can no longer send ZEC. Shielded sends could also be paused before that, at any time, in an emergency.</p>
         </div>
         <div class="item">
           <h3>Before you start</h3>
@@ -53,7 +53,7 @@
         </div>
         <div class="item">
           <h3>1. Update the wallet</h3>
-          <p>Install <a href="https://github.com/OpenPGP-Wallet/openpgp-wallet/releases" target="_blank" rel="noopener">version 2.22.0 or later</a> over the old one: your data is kept. Versions up to 2.20.2 have not been able to send ZEC since Zcash's upgrade of December 17, 2026.</p>
+          <p>Install <a href="https://github.com/OpenPGP-Wallet/openpgp-wallet/releases" target="_blank" rel="noopener">version 2.22.1 or later</a> over the old one: your data is kept. Versions up to 2.20.2 have not been able to send ZEC since Zcash's upgrade of December 17, 2026.</p>
         </div>
         <div class="item">
           <h3>2. Update the co-signer</h3>
@@ -61,7 +61,7 @@
         </div>
         <div class="item">
           <h3>3. Prepare the transfer</h3>
-          <p>Open the wallet with your password. In the FROST tab, click <strong>Sync</strong>, then, on the Mainnet card, <strong>Move everything to my ZEC account…</strong> Windows shows the address, the amount and the fee: everything, less the fee, goes to the shielded address of the open profile. After you confirm, you have 5 seconds to cancel.</p>
+          <p>Open the wallet with your password. In the FROST tab, click <strong>Sync</strong>, then, on the Mainnet card, <strong>Move everything to my ZEC account…</strong> Windows shows the address, the amount and the fee: everything, less the fee, goes to the shielded address of the open profile. After you confirm, you have 5 seconds to cancel. One transfer takes four received payments at most: if the account holds more, Windows says how many stay.</p>
         </div>
         <div class="item">
           <h3>4. Sign with the co-signer</h3>
@@ -69,11 +69,11 @@
         </div>
         <div class="item">
           <h3>5. Check, then remove the account</h3>
-          <p>Wait until the ZEC shows on the "Shielded Zcash" card and the FROST account shows 0 after a sync. Then click <strong>Remove this account from the wallet</strong>: its files are set aside, not deleted. Send nothing more to its address.</p>
+          <p>If payments stay in the account, the wallet says so at the end of the transfer: click <strong>Move everything to my ZEC account…</strong> again and sign the same way, without waiting. Then wait until the ZEC shows on the "Shielded Zcash" card and the FROST account shows 0 after a sync. Then click <strong>Remove this account from the wallet</strong>: its files are set aside, not deleted. Send nothing more to its address.</p>
         </div>
         <div class="item">
           <h3>You see "more than 4 spends in one transaction"?</h3>
-          <p>Nothing was sent and nothing is lost. With version 2.22.0, the transfer stops when the account holds more than four unspent payments, change included. Then use the co-signer and the backup, as for a lost computer, or write to us.</p>
+          <p>Nothing was sent and nothing is lost. This is a defect of version 2.22.0: its transfer stops when the account holds more than four unspent payments, change included. Install version 2.22.1 or later, which empties such an account in several transfers.</p>
         </div>
         <div class="item">
           <h3>The computer is lost, or the account is locked after a restore</h3>
@@ -89,7 +89,7 @@
         </div>
         <div class="item">
           <h3>What has been tried</h3>
-          <p>When version 2.22.0 came out, the button "Move everything to my ZEC account…" had been tried on Testnet, not with funds on Mainnet. No send from an ordinary shielded ZEC account had been made there with this version either. With frost-zec alone, a Mainnet group was emptied on December 25, 2026, <a href="https://mainnet.zcashexplorer.app/transactions/c8bf49fc1980a61c3ea6fe0006607ad592846146d16d8fbc37b6e9dfd6cf0192" target="_blank" rel="noopener">with both devices</a>, then <a href="https://mainnet.zcashexplorer.app/transactions/f1b4da01acd599f51b924cb79ea3eb7771e4384a58f11e1ee091306106eb122d" target="_blank" rel="noopener">as if one of them was lost</a>.</p>
+          <p>When version 2.22.1 came out, the transfer that "Move everything to my ZEC account…" prepares had been made on Testnet, from accounts of five and seven payments, by a command-line program that uses the same code. The button itself had been tried in the app with made-up payments and no network. Nothing had been tried with funds on Mainnet: neither this transfer, nor a send from an ordinary shielded ZEC account. With frost-zec alone, a Mainnet group was emptied on December 25, 2026, <a href="https://mainnet.zcashexplorer.app/transactions/c8bf49fc1980a61c3ea6fe0006607ad592846146d16d8fbc37b6e9dfd6cf0192" target="_blank" rel="noopener">with both devices</a>, then <a href="https://mainnet.zcashexplorer.app/transactions/f1b4da01acd599f51b924cb79ea3eb7771e4384a58f11e1ee091306106eb122d" target="_blank" rel="noopener">as if one of them was lost</a>.</p>
         </div>
       </div>
 

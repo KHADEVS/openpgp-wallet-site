@@ -45,7 +45,7 @@
         <div class="group-title warn">Si vous avez un compte FROST</div>
         <div class="item">
           <h3>Qui doit agir, et quand</h3>
-          <p>Vous êtes concerné si vous avez créé un compte FROST sur le réseau principal de Zcash, avec ce portefeuille (versions 2.16 à 2.21) ou avec l'outil frost-zec. Si vous n'avez utilisé que cet outil, suivez <a href="https://github.com/OpenPGP-Wallet/frost-zec#moving-funds-out-of-a-mainnet-group" target="_blank" rel="noopener">sa notice</a>, en anglais, au lieu des étapes ci-dessous. Transférez vos ZEC maintenant : ils doivent sortir avant l'arrivée du protocole post-quantique provisoire de Zcash, prévu dans la prochaine mise à niveau, NU9, et peut-être aussi dans la suivante. NU9 est visée pour janvier 2027 ; dès qu'elle sera active, la version 2.22.0 ne pourra plus envoyer de ZEC. Les envois protégés pourraient aussi être suspendus avant, à tout moment, en cas d'urgence.</p>
+          <p>Vous êtes concerné si vous avez créé un compte FROST sur le réseau principal de Zcash, avec ce portefeuille (versions 2.16 à 2.21) ou avec l'outil frost-zec. Si vous n'avez utilisé que cet outil, suivez <a href="https://github.com/OpenPGP-Wallet/frost-zec#moving-funds-out-of-a-mainnet-group" target="_blank" rel="noopener">sa notice</a>, en anglais, au lieu des étapes ci-dessous. Transférez vos ZEC maintenant : ils doivent sortir avant l'arrivée du protocole post-quantique provisoire de Zcash, prévu dans la prochaine mise à niveau, NU9, et peut-être aussi dans la suivante. NU9 est visée pour janvier 2027 ; dès qu'elle sera active, la version 2.22.1 et les précédentes ne pourront plus envoyer de ZEC. Les envois protégés pourraient aussi être suspendus avant, à tout moment, en cas d'urgence.</p>
         </div>
         <div class="item">
           <h3>Avant de commencer</h3>
@@ -53,7 +53,7 @@
         </div>
         <div class="item">
           <h3>1. Mettez à jour le portefeuille</h3>
-          <p>Installez la <a href="https://github.com/OpenPGP-Wallet/openpgp-wallet/releases" target="_blank" rel="noopener">version 2.22.0 ou plus récente</a> par-dessus l'ancienne : vos données sont conservées. Les versions jusqu'à la 2.20.2 ne peuvent plus envoyer de ZEC depuis la mise à niveau de Zcash du 17 décembre 2026.</p>
+          <p>Installez la <a href="https://github.com/OpenPGP-Wallet/openpgp-wallet/releases" target="_blank" rel="noopener">version 2.22.1 ou plus récente</a> par-dessus l'ancienne : vos données sont conservées. Les versions jusqu'à la 2.20.2 ne peuvent plus envoyer de ZEC depuis la mise à niveau de Zcash du 17 décembre 2026.</p>
         </div>
         <div class="item">
           <h3>2. Mettez à jour le co-signataire</h3>
@@ -61,7 +61,7 @@
         </div>
         <div class="item">
           <h3>3. Préparez le transfert</h3>
-          <p>Ouvrez le portefeuille avec votre mot de passe. Dans l'onglet FROST, cliquez sur <strong>Synchroniser</strong>, puis, sur la carte Mainnet, sur <strong>Tout transférer vers mon compte ZEC…</strong> Windows affiche l'adresse, le montant et les frais : tout, moins les frais, va vers l'adresse protégée du profil ouvert. Après votre accord, vous avez 5 secondes pour annuler.</p>
+          <p>Ouvrez le portefeuille avec votre mot de passe. Dans l'onglet FROST, cliquez sur <strong>Synchroniser</strong>, puis, sur la carte Mainnet, sur <strong>Tout transférer vers mon compte ZEC…</strong> Windows affiche l'adresse, le montant et les frais : tout, moins les frais, va vers l'adresse protégée du profil ouvert. Après votre accord, vous avez 5 secondes pour annuler. Un transfert prend quatre paiements reçus au plus : si le compte en contient davantage, Windows dit combien il en reste.</p>
         </div>
         <div class="item">
           <h3>4. Signez avec le co-signataire</h3>
@@ -69,11 +69,11 @@
         </div>
         <div class="item">
           <h3>5. Vérifiez, puis retirez le compte</h3>
-          <p>Attendez que les ZEC apparaissent sur la carte « Zcash protégé » et que le compte FROST affiche 0 après une synchronisation. Cliquez alors sur <strong>Retirer ce compte du portefeuille</strong> : ses fichiers sont mis de côté, pas effacés. N'envoyez plus rien à son adresse.</p>
+          <p>S'il reste des paiements sur le compte, le portefeuille le dit à la fin du transfert : cliquez de nouveau sur <strong>Tout transférer vers mon compte ZEC…</strong> et signez de la même façon, sans attendre. Attendez ensuite que les ZEC apparaissent sur la carte « Zcash protégé » et que le compte FROST affiche 0 après une synchronisation. Cliquez alors sur <strong>Retirer ce compte du portefeuille</strong> : ses fichiers sont mis de côté, pas effacés. N'envoyez plus rien à son adresse.</p>
         </div>
         <div class="item">
           <h3>Le message « more than 4 spends in one transaction » s'affiche ?</h3>
-          <p>Rien n'est parti et rien n'est perdu. Avec la version 2.22.0, le transfert s'arrête quand le compte contient plus de quatre paiements non dépensés, monnaie rendue comprise. Utilisez alors le co-signataire et la sauvegarde, comme pour un ordinateur perdu, ou écrivez-nous.</p>
+          <p>Rien n'est parti et rien n'est perdu. C'est un défaut de la version 2.22.0 : son transfert s'arrête quand le compte contient plus de quatre paiements non dépensés, monnaie rendue comprise. Installez la version 2.22.1 ou plus récente, qui vide un tel compte en plusieurs transferts.</p>
         </div>
         <div class="item">
           <h3>L'ordinateur est perdu, ou le compte est verrouillé après une restauration</h3>
@@ -89,7 +89,7 @@
         </div>
         <div class="item">
           <h3>Où en sont les essais</h3>
-          <p>À la sortie de la version 2.22.0, le bouton « Tout transférer vers mon compte ZEC… » avait été essayé sur le réseau de test, pas avec des fonds sur le réseau principal. Aucun envoi depuis un compte ZEC protégé ordinaire n'y avait été fait non plus avec cette version. Avec frost-zec seul, un groupe du réseau principal a été vidé le 25 décembre 2026, <a href="https://mainnet.zcashexplorer.app/transactions/c8bf49fc1980a61c3ea6fe0006607ad592846146d16d8fbc37b6e9dfd6cf0192" target="_blank" rel="noopener">avec les deux appareils</a>, puis <a href="https://mainnet.zcashexplorer.app/transactions/f1b4da01acd599f51b924cb79ea3eb7771e4384a58f11e1ee091306106eb122d" target="_blank" rel="noopener">comme si l'un d'eux était perdu</a>.</p>
+          <p>À la sortie de la version 2.22.1, le transfert que prépare « Tout transférer vers mon compte ZEC… » avait été fait sur le réseau de test, depuis des comptes de cinq et de sept paiements, par un programme en ligne de commande qui utilise le même code. Le bouton lui-même avait été essayé dans l'application avec des paiements fictifs, sans réseau. Rien n'avait été essayé avec des fonds sur le réseau principal : ni ce transfert, ni un envoi depuis un compte ZEC protégé ordinaire. Avec frost-zec seul, un groupe du réseau principal a été vidé le 25 décembre 2026, <a href="https://mainnet.zcashexplorer.app/transactions/c8bf49fc1980a61c3ea6fe0006607ad592846146d16d8fbc37b6e9dfd6cf0192" target="_blank" rel="noopener">avec les deux appareils</a>, puis <a href="https://mainnet.zcashexplorer.app/transactions/f1b4da01acd599f51b924cb79ea3eb7771e4384a58f11e1ee091306106eb122d" target="_blank" rel="noopener">comme si l'un d'eux était perdu</a>.</p>
         </div>
       </div>
 
